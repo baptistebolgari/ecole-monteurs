@@ -82,7 +82,7 @@ function VideoPlayer({ id, name, thumb }: { id: string; name: string; thumb: str
   const [playing, setPlaying] = useState(false);
 
   return (
-    <div className="relative aspect-video bg-[#131316]">
+    <div className="relative aspect-video bg-[#1d1713]">
       {playing ? (
         <iframe
           className="absolute inset-0 size-full border-0"
@@ -104,7 +104,7 @@ function VideoPlayer({ id, name, thumb }: { id: string; name: string; thumb: str
             alt=""
             className="absolute inset-0 size-full object-cover"
           />
-          <span className="absolute inset-0 bg-[#131316]/5 transition-colors group-hover:bg-transparent" />
+          <span className="absolute inset-0 bg-[#1d1713]/5 transition-colors group-hover:bg-transparent" />
           <span className="relative flex size-[68px] items-center justify-center rounded-full bg-background text-foreground shadow-[0_12px_30px_-8px_rgba(0,0,0,0.45)] transition-transform group-hover:scale-110">
             <Play className="ml-1 size-6 fill-current" />
           </span>
@@ -120,7 +120,7 @@ export default function VideoTestimonials() {
       {CASES.map((c) => (
         <article
           key={c.id}
-          className="flex flex-col overflow-hidden rounded-3xl border border-mint-d/40 bg-mint/15"
+          className="flex flex-col overflow-hidden rounded-3xl border border-border bg-card"
         >
           <VideoPlayer id={c.id} name={c.name} thumb={c.thumb} />
           <div className="flex flex-1 flex-col p-6">
@@ -130,9 +130,9 @@ export default function VideoTestimonials() {
             <ul className="mt-4 flex flex-col gap-3 text-[15px] leading-relaxed text-muted-foreground">
               {c.points.map((p) => (
                 <li key={p.lead} className="flex gap-3">
-                  <ArrowRight className="mt-1 size-4 shrink-0 text-mint-d" />
+                  <ArrowRight className="mt-1 size-4 shrink-0 text-brand" />
                   <span>
-                    <b className="hl-mint font-semibold text-foreground">
+                    <b className="hl font-semibold">
                       {p.lead}
                     </b>{" "}
                     {p.text}

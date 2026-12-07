@@ -47,10 +47,10 @@ export default async function TutoPage({ params }: Props) {
 
         <header className="mt-8 flex flex-col gap-4">
           <div className="flex items-center gap-2">
-            <span className="w-fit rounded-full border border-mint-d/40 bg-mint/25 px-2.5 py-0.5 text-xs font-medium">
+            <span className="w-fit rounded-full border border-border bg-highlight px-2.5 py-0.5 text-xs font-medium">
               {tuto.category}
             </span>
-            <span className="rounded-full border border-sand-d/30 bg-sand px-2.5 py-0.5 text-xs font-semibold tabular-nums text-sand-d">
+            <span className="rounded-full border border-border bg-highlight px-2.5 py-0.5 text-xs font-semibold tabular-nums text-brand">
               {getTutoNumber(tuto.slug)}/{TUTO_TOTAL}
             </span>
           </div>
@@ -73,7 +73,7 @@ export default async function TutoPage({ params }: Props) {
                   key={i}
                   className="flex gap-4 rounded-2xl border border-border bg-card p-5"
                 >
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-mint-d text-sm font-bold text-white">
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-brand-foreground">
                     {i + 1}
                   </span>
                   <p className="pt-1 leading-relaxed">{step}</p>
@@ -82,8 +82,8 @@ export default async function TutoPage({ params }: Props) {
             </ol>
 
             {tuto.tip && (
-              <div className="mt-5 flex gap-3 rounded-2xl border border-mint-d/40 bg-mint/20 p-5">
-                <Lightbulb className="size-5 shrink-0 text-mint-d" />
+              <div className="mt-5 flex gap-3 rounded-2xl border border-border bg-card p-5">
+                <Lightbulb className="size-5 shrink-0 text-brand" />
                 <p className="leading-relaxed">
                   <strong className="font-semibold">Astuce : </strong>
                   {tuto.tip}
@@ -103,9 +103,9 @@ export default async function TutoPage({ params }: Props) {
                         href={r.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-5 transition-colors hover:border-mint-d"
+                        className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-5 transition-colors hover:border-soft"
                       >
-                        <Download className="size-5 shrink-0 text-mint-d" />
+                        <Download className="size-5 shrink-0 text-brand" />
                         <span className="flex-1 font-medium leading-relaxed">
                           {r.label}
                         </span>
@@ -132,7 +132,7 @@ export default async function TutoPage({ params }: Props) {
                 className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
               />
               <span className="absolute inset-0 flex items-center justify-center bg-black/20">
-                <span className="flex size-14 items-center justify-center rounded-full bg-mint-d text-white shadow-lg transition-transform group-hover:scale-110">
+                <span className="flex size-14 items-center justify-center rounded-full bg-brand text-brand-foreground shadow-lg transition-transform group-hover:scale-110">
                   <Play className="size-6 fill-current" />
                 </span>
               </span>

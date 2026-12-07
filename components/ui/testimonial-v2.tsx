@@ -121,7 +121,7 @@ function TestimonialsColumn(props: {
                     y: -6,
                     transition: { type: "spring", stiffness: 400, damping: 17 },
                   }}
-                  className="group relative w-full max-w-xs cursor-default rounded-3xl border border-border border-t-4 border-t-mint-d bg-card p-8 select-none focus:ring-2 focus:ring-mint-d/40 focus:outline-none"
+                  className="group relative w-full max-w-xs cursor-default rounded-3xl border border-border border-t-4 border-t-soft bg-card p-8 select-none focus:ring-2 focus:ring-soft/50 focus:outline-none"
                 >
                                     <blockquote className="m-0 p-0">
                     <StarRating rating={rating} />
@@ -129,7 +129,7 @@ function TestimonialsColumn(props: {
                       {text}
                     </p>
                     <footer className="mt-6 flex items-center gap-3 border-t border-border pt-4">
-                      <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-mint-d text-sm font-bold text-white">
+                      <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-brand-foreground">
                         {name.charAt(0)}
                       </span>
                       <span>

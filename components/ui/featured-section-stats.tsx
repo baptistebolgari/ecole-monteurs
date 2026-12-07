@@ -18,7 +18,7 @@ export default function FeaturedSectionStats() {
         className="mx-auto max-w-3xl text-balance text-center text-3xl font-bold tracking-[-0.04em] sm:text-4xl"
       >
         91 % des entreprises cherchent activement des{" "}
-        <span className="hl-mint">monteurs pour leurs vidéos</span>&nbsp;!
+        <span className="accent-serif">monteurs pour leurs vidéos</span>&nbsp;!
         <span className="ml-[0.06em] font-semibold">*</span>
       </motion.h2>
 

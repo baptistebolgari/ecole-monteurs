@@ -120,7 +120,7 @@ function Puces({ items }: { items: ReactNode[] }) {
     <ul className="space-y-3.5">
       {items.map((item, i) => (
         <li key={i} className="flex gap-3">
-          <ArrowRight className="mt-1 size-4 shrink-0 text-mint-d" />
+          <ArrowRight className="mt-1 size-4 shrink-0 text-brand" />
           <span>{item}</span>
         </li>
       ))}
@@ -140,7 +140,7 @@ export default function PresentationPage() {
   return (
     <main className="flex min-h-dvh flex-col">
       {/* En-tête */}
-      <section className="mx-auto flex w-full max-w-3xl flex-col items-center px-4 pt-12 text-center sm:pt-20">
+      <section className="grid-bg mx-auto flex w-full max-w-3xl flex-col items-center px-4 pt-12 text-center sm:pt-20">
         <Reveal className="flex flex-col items-center gap-5">
           <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card py-1 pr-3.5 pl-1.5 text-[13px] font-medium tracking-tight">
             <img
@@ -154,7 +154,7 @@ export default function PresentationPage() {
           </span>
           <h1 className="text-4xl font-bold tracking-[-0.045em] text-balance sm:text-6xl sm:leading-[1.08]">
             Pourquoi j’ai créé{" "}
-            <span className="hl-mint">l’École des Monteurs</span>
+            <span className="hl">l’École des Monteurs</span>
           </h1>
           <div className="mt-4 flex flex-col items-center gap-6 sm:flex-row sm:gap-9 sm:text-left">
             <img
@@ -205,14 +205,14 @@ export default function PresentationPage() {
       <section className="mx-auto w-full max-w-3xl px-4 pt-20 sm:pt-28">
         <Reveal>
           <Titre>
-            L’<span className="hl-mint">histoire</span>
+            L’<span className="accent-serif">histoire</span>
           </Titre>
         </Reveal>
         <div className="space-y-4">
           {HISTOIRE.map((etape, i) => (
             <Reveal key={etape.titre} className="space-y-4">
               <article className="flex gap-4 rounded-3xl border border-border bg-card p-6 sm:p-8">
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-mint text-sm font-bold">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-highlight text-sm font-bold text-brand">
                   {i + 1}
                 </span>
                 <p className="leading-relaxed text-muted-foreground">
@@ -236,13 +236,13 @@ export default function PresentationPage() {
       <section className="mx-auto w-full max-w-4xl px-4 pt-20 sm:pt-28">
         <Reveal>
           <Titre>
-            Mes <span className="hl-mint">engagements</span>
+            Mes <span className="accent-serif">engagements</span>
           </Titre>
           <div className="grid gap-4 md:grid-cols-2">
             {ENGAGEMENTS.map((e) => (
               <article
                 key={e.titre}
-                className="rounded-3xl border border-border border-t-4 border-t-mint-d bg-card p-7"
+                className="rounded-3xl border border-border border-t-4 border-t-soft bg-card p-7"
               >
                 <h3 className="text-lg leading-snug font-semibold tracking-tight">
                   {e.titre}
@@ -260,10 +260,10 @@ export default function PresentationPage() {
       <section className="mx-auto w-full max-w-3xl px-4 pt-20 sm:pt-28">
         <Reveal>
           <Titre>
-            La <span className="hl-mint">garantie</span>
+            La <span className="accent-serif">garantie</span>
           </Titre>
-          <div className="rounded-3xl border border-mint-d/40 bg-mint/20 p-6 sm:p-9">
-            <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-mint-d text-white">
+          <div className="rounded-3xl border border-border bg-card p-6 sm:p-9">
+            <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-brand text-brand-foreground">
               <ShieldCheck className="size-7" />
             </span>
             <blockquote className="mt-5 mb-8 text-center text-2xl font-bold tracking-[-0.035em] text-balance text-foreground sm:text-3xl">
@@ -280,7 +280,7 @@ export default function PresentationPage() {
       <section className="mx-auto w-full max-w-3xl px-4 py-20 sm:py-28">
         <Reveal>
           <Titre>
-            L’École <span className="hl-mint">aujourd’hui</span>
+            L’École <span className="accent-serif">aujourd’hui</span>
           </Titre>
           <div className="rounded-3xl border border-border bg-card p-6 leading-relaxed text-muted-foreground sm:p-8">
             <Puces items={AUJOURDHUI} />
@@ -314,7 +314,7 @@ export default function PresentationPage() {
       <section className="mx-auto w-full max-w-5xl px-4 pb-20 sm:pb-28">
         <Reveal>
           <Titre>
-            Ce que disent <span className="hl-mint">nos élèves</span>
+            Ce que disent <span className="accent-serif">nos élèves</span>
           </Titre>
         </Reveal>
         <TestimonialsWall />

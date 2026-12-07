@@ -18,16 +18,14 @@ export default function TutosPage() {
     <main className="flex flex-col min-h-dvh">
       <NavBar />
       <section className="mx-auto w-full max-w-6xl px-4 pt-16 pb-16 md:px-8 md:pt-24">
-        <div className="mx-auto flex max-w-5xl flex-col items-center gap-5 text-center">
+        <div className="grid-bg mx-auto -my-10 flex max-w-5xl flex-col items-center gap-5 py-10 text-center">
           <h1 className="text-balance text-4xl font-medium tracking-[-0.04em] md:text-5xl md:leading-[1.1] lg:whitespace-nowrap lg:text-6xl">
             Toutes mes{" "}
-            <strong className="font-bold">
-              astuces de <span className="hl-mint">montage</span>
-            </strong>
+            <span className="hl">astuces de montage</span>
           </h1>
           <p className="max-w-2xl text-balance text-lg text-muted-foreground">
             Expliquées{" "}
-            <span className="ul-mint font-medium text-foreground">
+            <span className="ul-brand font-medium text-foreground">
               étape par étape
             </span>
           </p>
@@ -40,13 +38,13 @@ export default function TutosPage() {
             <Link
               key={tuto.slug}
               href={`/tuto/${tuto.slug}`}
-              className="group flex flex-col gap-4 rounded-3xl border border-border border-t-4 border-t-mint-d bg-card p-7 transition-transform duration-200 hover:-translate-y-1"
+              className="group flex flex-col gap-4 rounded-3xl border border-border border-t-4 border-t-soft bg-card p-7 transition-transform duration-200 hover:-translate-y-1"
             >
               <div className="flex items-center justify-between gap-3">
-                <span className="w-fit rounded-full border border-mint-d/40 bg-mint/25 px-2.5 py-0.5 text-xs font-medium">
+                <span className="w-fit rounded-full border border-border bg-highlight px-2.5 py-0.5 text-xs font-medium">
                   {tuto.category}
                 </span>
-                <span className="rounded-full border border-sand-d/30 bg-sand px-2.5 py-0.5 text-xs font-semibold tabular-nums text-sand-d">
+                <span className="rounded-full border border-border bg-highlight px-2.5 py-0.5 text-xs font-semibold tabular-nums text-brand">
                   {getTutoNumber(tuto.slug)}/{TUTO_TOTAL}
                 </span>
               </div>

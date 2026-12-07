@@ -1,10 +1,19 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Providers } from "./providers";
-import { Geist } from "next/font/google";
+import { Inter, Instrument_Serif } from "next/font/google";
 
-const geist = Geist({
+const inter = Inter({
   subsets: ["latin"],
+  axes: ["opsz"],
+  variable: "--font-inter",
+});
+
+const instrument = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument",
 });
 
 export const metadata: Metadata = {
@@ -20,7 +29,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr" suppressHydrationWarning>
-      <body className={`${geist.className} antialiased`}>
+      <body
+        className={`${inter.variable} ${instrument.variable} font-sans antialiased`}
+      >
         <Providers>{children}</Providers>
       </body>
     </html>

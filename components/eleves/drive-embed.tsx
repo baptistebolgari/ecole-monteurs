@@ -19,7 +19,7 @@ export function DriveEmbed({
   if (!id) return null;
   return (
     <div
-      className={`relative ${vertical ? "aspect-[9/16]" : "aspect-video"} overflow-hidden rounded-2xl border border-border bg-[#131316]`}
+      className={`relative ${vertical ? "aspect-[9/16]" : "aspect-video"} overflow-hidden rounded-2xl border border-border bg-[#1d1713]`}
     >
       <iframe
         src={`https://drive.google.com/file/d/${id}/preview`}

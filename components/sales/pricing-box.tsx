@@ -11,7 +11,7 @@ export function PricingBox({
 }) {
   return (
     <div id={id} className="mx-auto w-full max-w-3xl px-4 py-12">
-      <div className="relative flex flex-col items-center gap-y-5 rounded-3xl border border-mint-d/40 bg-mint/20 px-6 py-10 text-center">
+      <div className="relative flex flex-col items-center gap-y-5 rounded-3xl border border-border bg-card px-6 py-10 text-center">
 
         <span className="text-xs font-semibold uppercase tracking-widest text-light">
           Prix de lancement
@@ -27,9 +27,9 @@ export function PricingBox({
 
         <a
           href="#garantie"
-          className="flex w-full max-w-md items-center gap-4 rounded-2xl border border-mint-d/50 bg-background/70 p-4 transition-colors hover:border-mint-d hover:bg-background"
+          className="flex w-full max-w-md items-center gap-4 rounded-2xl border border-soft bg-background/70 p-4 transition-colors hover:border-soft hover:bg-background"
         >
-          <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-mint-d text-white">
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand text-brand-foreground">
             <ShieldCheck className="size-6" />
           </span>
           <span className="flex-1 text-center text-base font-semibold text-foreground">

@@ -11,16 +11,16 @@ interface FeatureCard {
   span: string;
 }
 
-const MINT = "bg-linear-to-br from-[#86d6b8] to-[#2fae8a]";
-const SOFT = "border border-b-0 border-mint-d/40 bg-mint/25";
+const DARK = "bg-primary";
+const SOFT = "border border-b-0 border-border bg-highlight/55";
 
 const CARDS: FeatureCard[] = [
   {
     title: "La méthode",
     description:
       "Plus de 10 heures de formation structurée, du premier raccourci clavier au « troisième œil » du monteur : celui qui fait qu'une vidéo retient l'attention jusqu'à la fin.",
-    panel: MINT,
-    text: "text-[#131316]",
+    panel: DARK,
+    text: "text-primary-foreground",
     span: "col-span-12 md:col-span-4",
   },
   {
@@ -28,7 +28,7 @@ const CARDS: FeatureCard[] = [
     description:
       "Douze semaines d'accompagnement avec Baptiste, en individuel, avec un retour personnalisé sur chacun de vos montages.",
     panel: SOFT,
-    text: "text-[#131316]",
+    text: "text-foreground",
     span: "col-span-12 md:col-span-8",
   },
   {
@@ -36,15 +36,15 @@ const CARDS: FeatureCard[] = [
     description:
       "Des exercices corrigés chaque semaine qui construisent, montage après montage, le portfolio que vous présenterez à vos futurs clients.",
     panel: SOFT,
-    text: "text-[#131316]",
+    text: "text-foreground",
     span: "col-span-12 md:col-span-8",
   },
   {
     title: "Première mission",
     description:
       "Un job board alimenté par les demandes de créateurs et la garantie d'être accompagné jusqu'à votre premier contrat signé.",
-    panel: MINT,
-    text: "text-[#131316]",
+    panel: DARK,
+    text: "text-primary-foreground",
     span: "col-span-12 md:col-span-4",
   },
 ];
@@ -57,7 +57,7 @@ export const BouncyCardsFeatures = () => {
           À l&apos;intérieur de l&apos;école
         </span>
         <h2 className="mx-auto max-w-2xl text-balance text-3xl font-bold tracking-[-0.04em] md:text-4xl">
-          Un accompagnement <span className="hl-mint">complet</span>, de vos
+          Un accompagnement <span className="accent-serif">complet</span>, de vos
           premiers rushs à votre premier client
         </h2>
       </div>
@@ -89,7 +89,7 @@ function BounceCard({
   return (
     <motion.div
       whileHover={{ scale: 0.97, rotate: "-1deg" }}
-      className={`group relative min-h-[320px] cursor-pointer overflow-hidden rounded-3xl border border-border p-8 ${className ?? ""}`}
+      className={`group relative min-h-[320px] md:min-h-[420px] lg:min-h-[390px] cursor-pointer overflow-hidden rounded-3xl border border-border p-8 ${className ?? ""}`}
     >
       {children}
     </motion.div>

@@ -295,7 +295,7 @@ export default function Faq({
             <br />
             <a
               href="https://calendly.com/maxime-ecoledesmonteurs/15min"
-              className="ul-mint font-medium text-foreground hover:opacity-80"
+              className="ul-brand font-medium text-foreground hover:opacity-80"
             >
               Réservez un appel avec un membre de l’équipe
             </a>

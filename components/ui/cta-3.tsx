@@ -4,11 +4,11 @@ import { Button } from "@/components/ui/button";
 export function CallToAction() {
   return (
     <section className="mx-auto w-full max-w-3xl px-4 py-8">
-      <div className="flex flex-col gap-y-6 rounded-3xl border border-mint-d/40 bg-mint/20 px-6 py-10 sm:px-10">
+      <div className="flex flex-col gap-y-6 rounded-3xl border border-border bg-card px-6 py-10 sm:px-10">
         <div className="space-y-3 text-center">
           <h2 className="text-balance text-2xl font-bold tracking-[-0.04em] sm:text-3xl">
             Garantie : un premier client sous{" "}
-            <span className="hl-mint">90 jours</span>
+            <span className="accent-serif">90 jours</span>
           </h2>
           <p className="text-muted-foreground">
             Après avoir suivi en intégralité L&apos;École Des Monteurs, nous

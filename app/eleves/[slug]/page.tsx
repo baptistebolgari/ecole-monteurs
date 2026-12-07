@@ -70,7 +70,7 @@ function rich(text: string, className: string): ReactNode[] {
 }
 
 const CARTE_GRISE = "border-border bg-card";
-const CARTE_VERTE = "border-mint-d/40 bg-mint/20";
+const CARTE_VERTE = "border-border bg-card";
 
 /**
  * Un bloc : titre + 3 lignes numérotées. Sur ordinateur, ses 4 rangées sont
@@ -97,7 +97,7 @@ function Bloc({
       <ol className="lg:row-span-3 lg:grid lg:grid-rows-subgrid">
         {lignes.map((ligne, i) => (
           <li key={ligne} className="flex items-start gap-3 pt-5">
-            <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-mint text-[13px] font-bold text-[#131316]">
+            <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-highlight text-[13px] font-bold text-brand">
               {i + 1}
             </span>
             <span className="text-base leading-relaxed text-muted-foreground lg:text-[15px]">
@@ -130,7 +130,7 @@ function Fleches() {
       <span />
       {[0, 1, 2].map((i) => (
         <span key={i} className="flex h-12 items-end self-start pb-1.5">
-          <ArrowRight className="size-4 text-mint-d" />
+          <ArrowRight className="size-4 text-brand" />
         </span>
       ))}
     </div>
@@ -159,7 +159,7 @@ function Citation({
                   : "text-3xl tracking-[-0.04em] sm:text-[44px] sm:leading-[1.15]"
               }`}
             >
-              «&nbsp;{rich(citation.texte, "hl-mint font-bold text-foreground")}&nbsp;»
+              «&nbsp;{rich(citation.texte, "hl font-semibold")}&nbsp;»
             </h2>
           </blockquote>
           <figcaption className="mt-5 text-sm font-medium text-muted-foreground">
@@ -176,7 +176,7 @@ function Chaine({ chaine }: { chaine: EleveChaine }) {
   return (
     <section className="mx-auto w-full max-w-3xl px-4 pt-6 lg:max-w-6xl">
       <Reveal>
-        <div className="flex flex-col items-center gap-6 rounded-3xl border border-mint-d/40 bg-mint/20 p-6 sm:p-8">
+        <div className="flex flex-col items-center gap-6 rounded-3xl border border-border bg-card p-6 sm:p-8">
           {chaine.images.length > 0 && (
             <div
               className={`grid w-full items-start gap-4 ${chaine.images.length > 1 ? "max-w-2xl sm:grid-cols-2" : "max-w-md"}`}
@@ -232,7 +232,7 @@ export default async function ElevePage({ params }: Props) {
   return (
     <main className="flex min-h-dvh flex-col">
       {/* En-tête */}
-      <section className="mx-auto flex w-full max-w-3xl flex-col items-center gap-5 px-4 pt-12 pb-10 text-center sm:pt-20">
+      <section className="grid-bg mx-auto flex w-full max-w-3xl flex-col items-center gap-5 px-4 pt-12 pb-10 text-center sm:pt-20">
         <Reveal className="flex flex-col items-center gap-5">
           <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card py-1 pr-3.5 pl-1.5 text-[13px] font-medium tracking-tight">
             <img
@@ -251,7 +251,7 @@ export default async function ElevePage({ params }: Props) {
             {eleve.pastilles.map((p) => (
               <span
                 key={p}
-                className="rounded-full border border-mint-d/40 bg-mint/25 px-3 py-1 text-[13px] font-medium"
+                className="rounded-full border border-border bg-highlight px-3 py-1 text-[13px] font-medium"
               >
                 {p}
               </span>
@@ -307,7 +307,7 @@ export default async function ElevePage({ params }: Props) {
         <section className="mx-auto w-full max-w-4xl px-4 pt-16">
           <Reveal>
             <h2 className="text-center text-3xl font-bold tracking-[-0.04em] text-foreground sm:text-4xl">
-              Avant / <span className="hl-mint">Après</span>
+              Avant / <span className="accent-serif">Après</span>
             </h2>
             <div
               className={`mt-8 grid gap-6 ${videos.length > 1 ? "md:grid-cols-2" : "mx-auto max-w-xl"}`}
@@ -315,7 +315,7 @@ export default async function ElevePage({ params }: Props) {
               {videos.map((v) => (
                 <figure key={v.tag} className="flex flex-col gap-3">
                   <figcaption className="flex items-center gap-2">
-                    <span className="rounded-full border border-mint-d/40 bg-mint/25 px-2.5 py-0.5 text-xs font-semibold tracking-wide uppercase">
+                    <span className="rounded-full border border-border bg-highlight px-2.5 py-0.5 text-xs font-semibold tracking-wide uppercase">
                       {v.tag}
                     </span>
                     {v.label && (

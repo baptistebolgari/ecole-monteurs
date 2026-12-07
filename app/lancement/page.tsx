@@ -29,7 +29,7 @@ export default function LancementFerme() {
           L’École des Monteurs
         </span>
 
-        <div className="mt-8 flex w-full flex-col items-center gap-6 rounded-3xl border border-mint-d/40 bg-mint/20 px-6 py-12 sm:px-10">
+        <div className="mt-8 flex w-full flex-col items-center gap-6 rounded-3xl border border-border bg-card px-6 py-12 sm:px-10">
           <h1 className="text-3xl font-bold tracking-[-0.04em] text-balance text-foreground sm:text-4xl">
             L’école n’est plus accessible sur cette page.
           </h1>

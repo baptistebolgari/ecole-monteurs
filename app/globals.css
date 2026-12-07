@@ -40,70 +40,75 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  --font-serif: var(--font-instrument), "Times New Roman", serif;
 }
 
 @layer base {
   :root {
     --radius: 1rem;
-    --background: #eeeeec;
-    --foreground: #131316;
-    --card: #eaeaea;
-    --card-foreground: #131316;
-    --popover: #eeeeec;
-    --popover-foreground: #131316;
-    --primary: #131316;
-    --primary-foreground: #eeeeec;
-    --secondary: #e4e4e2;
-    --secondary-foreground: #131316;
-    --muted: #e4e4e2;
-    --muted-foreground: #696969;
-    --accent: #e4e4e2;
-    --accent-foreground: #131316;
-    --destructive: #de775a;
-    --border: #d5d5d5;
-    --input: #d5d5d5;
-    --ring: #2fae8a;
-    --light: #2fae8a;
-    --mint: #86d6b8;
-    --mint-d: #2fae8a;
-    --sand: #f3dfc1;
-    --sand-d: #b8661c;
-    --chart-1: #2fae8a;
-    --chart-2: #86d6b8;
-    --chart-3: #131316;
-    --chart-4: #696969;
-    --chart-5: #d5d5d5;
+    --background: #ffffff;
+    --foreground: #141110;
+    --card: #f9f7f6;
+    --card-foreground: #141110;
+    --popover: #ffffff;
+    --popover-foreground: #141110;
+    --primary: #362a22;
+    --primary-foreground: #ffffff;
+    --secondary: #f9f7f6;
+    --secondary-foreground: #362a22;
+    --muted: #f9f7f6;
+    --muted-foreground: #606060;
+    --accent: #efebe8;
+    --accent-foreground: #362a22;
+    --destructive: #b4533a;
+    --border: #efebe8;
+    --input: #e6dfda;
+    --ring: #b5a79d;
+    --brand: #362a22;
+    --brand-foreground: #ffffff;
+    --soft: #b5a79d;
+    --highlight: #e6dfda;
+    --light: #362a22;
+    --chart-1: #362a22;
+    --chart-2: #b5a79d;
+    --chart-3: #141110;
+    --chart-4: #606060;
+    --chart-5: #e6dfda;
   }
 
   .dark {
-    --background: #131316;
-    --foreground: #eeeeec;
-    --card: #1c1c1f;
-    --card-foreground: #eeeeec;
-    --popover: #1c1c1f;
-    --popover-foreground: #eeeeec;
-    --primary: #eeeeec;
-    --primary-foreground: #131316;
-    --secondary: #26262a;
-    --secondary-foreground: #eeeeec;
-    --muted: #26262a;
-    --muted-foreground: #aba9a3;
-    --accent: #26262a;
-    --accent-foreground: #eeeeec;
+    --background: #17120f;
+    --foreground: #f4f1ee;
+    --card: #211a16;
+    --card-foreground: #f4f1ee;
+    --popover: #211a16;
+    --popover-foreground: #f4f1ee;
+    --primary: #e6dfda;
+    --primary-foreground: #221a15;
+    --secondary: #2b231d;
+    --secondary-foreground: #f4f1ee;
+    --muted: #2b231d;
+    --muted-foreground: #b5a79d;
+    --accent: #2b231d;
+    --accent-foreground: #f4f1ee;
     --destructive: #de775a;
-    --border: #2c2c30;
-    --input: #2c2c30;
-    --ring: #2fae8a;
-    --light: #86d6b8;
+    --border: #362c25;
+    --input: #362c25;
+    --ring: #b5a79d;
+    --brand: #e6dfda;
+    --brand-foreground: #221a15;
+    --highlight: #46382e;
+    --light: #cdbfb4;
   }
 }
 
 @theme {
   --color-light: var(--light);
-  --color-mint: var(--mint);
-  --color-mint-d: var(--mint-d);
-  --color-sand: var(--sand);
-  --color-sand-d: var(--sand-d);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-soft: var(--soft);
+  --color-highlight: var(--highlight);
 }
 
 @layer base {
@@ -113,19 +118,107 @@
   body {
     @apply bg-background text-foreground;
     -webkit-font-smoothing: antialiased;
+    font-optical-sizing: auto;
+    letter-spacing: -0.011em;
   }
 }
 
-/* Surlignage pastel vert (comme sur la page d'opt-in) */
-.hl-mint {
-  background-image: linear-gradient(transparent 62%, rgba(134, 214, 184, 0.65) 62%);
+/* Titres : Inter moyen, resserré (hors layer pour primer sur les utilitaires) */
+h1,
+h2 {
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+/* Surlignage beige avec deux reflets en coin (titres principaux) */
+.hl {
+  --reflet: rgba(255, 255, 255, 0.9);
+  color: var(--brand);
+  padding: 0 0.08em;
+  background-image:
+    linear-gradient(135deg, transparent 0.12em, var(--reflet) 0.12em 0.145em, transparent 0.145em 0.19em, var(--reflet) 0.19em 0.215em, transparent 0.215em),
+    linear-gradient(315deg, transparent 0.12em, var(--reflet) 0.12em 0.145em, transparent 0.145em 0.19em, var(--reflet) 0.19em 0.215em, transparent 0.215em),
+    linear-gradient(var(--highlight), var(--highlight));
+  background-position: left top, right bottom, left top;
+  background-repeat: no-repeat;
+  background-size: 0.5em 0.5em, 0.5em 0.5em, 100% 100%;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-.ul-mint {
+.dark .hl {
+  --reflet: rgba(255, 255, 255, 0.25);
+}
+
+/* Mot mis en valeur en Instrument Serif italique (titres de section) */
+.accent-serif {
+  font-family: var(--font-instrument), "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.18em;
+  line-height: 0.9;
+  letter-spacing: -0.015em;
+  color: var(--brand);
+}
+
+.ul-brand {
   text-decoration: underline;
-  text-decoration-color: var(--mint-d);
+  text-decoration-color: var(--soft);
   text-decoration-thickness: 0.09em;
   text-underline-offset: 0.16em;
   text-decoration-skip-ink: none;
+}
+
+/* Fond quadrillé avec vignette derrière les grands titres */
+.grid-bg {
+  position: relative;
+  isolation: isolate;
+}
+.grid-bg::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: min(100vw, 1000px);
+  transform: translateX(-50%);
+  pointer-events: none;
+  opacity: 0.8;
+  background-image:
+    linear-gradient(to right, rgba(54, 42, 34, 0.24), transparent 1px),
+    linear-gradient(to bottom, rgba(54, 42, 34, 0.24), transparent 1px);
+  background-size: 24px 24px;
+  background-position: center;
+  -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, #000 0%, transparent 90%);
+  mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, #000 0%, transparent 90%);
+}
+.dark .grid-bg::before {
+  opacity: 0.35;
+}
+@media (max-width: 640px) {
+  .grid-bg::before {
+    background-size: 14px 14px;
+  }
+}
+
+/* Footer : fond en halo et grand nom qui s'efface */
+.site-foot {
+  container-type: inline-size;
+  background: radial-gradient(ellipse 50% 100% at 50% 100%, var(--accent) 0%, var(--card) 45%, var(--background) 100%);
+}
+.site-foot-big {
+  margin: 14px 0 -0.2em;
+  padding: 0.14em 8px 0;
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+  font-size: min(11.2cqw, 150px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  color: transparent;
+  background-image: linear-gradient(to bottom, color-mix(in srgb, var(--brand) 34%, transparent), transparent 88%);
+  -webkit-background-clip: text;
+  background-clip: text;
 }

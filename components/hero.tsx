@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 
 export default function Hero() {
   return (
-    <section className="mx-auto flex max-w-5xl flex-col items-center px-4 pt-16 pb-14 md:px-8 md:pt-24">
+    <section className="grid-bg mx-auto flex max-w-5xl flex-col items-center px-4 pt-16 pb-14 md:px-8 md:pt-24">
       <motion.div
         initial={{ y: 22, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
@@ -14,14 +14,12 @@ export default function Hero() {
         className="mx-auto flex max-w-4xl flex-col items-center gap-5 text-center"
       >
         <h1 className="text-balance text-4xl font-medium tracking-[-0.04em] md:text-6xl md:leading-[1.1]">
-          Lancez votre carrière en{" "}
-          <strong className="font-bold">
-            apprenant une compétence (très) recherchée
-          </strong>
+          Lancez votre carrière en apprenant une{" "}
+          <span className="hl">compétence (très) recherchée</span>
         </h1>
         <p className="max-w-2xl text-balance text-lg text-muted-foreground">
           Et occupez une place centrale dans un{" "}
-          <span className="ul-mint font-medium text-foreground">
+          <span className="ul-brand font-medium text-foreground">
             marché en pleine expansion
           </span>
         </p>

@@ -39,7 +39,7 @@ function Block({ b }: { b: CgvBlock }) {
         <ul className="mt-3 space-y-2">
           {b.x.map((li, i) => (
             <li key={i} className={`relative pl-5 ${BODY}`}>
-              <span className="absolute top-[0.65em] left-1 size-1.5 rounded-full bg-mint-d" />
+              <span className="absolute top-[0.65em] left-1 size-1.5 rounded-full bg-brand" />
               {inline(li)}
             </li>
           ))}
@@ -50,7 +50,7 @@ function Block({ b }: { b: CgvBlock }) {
         <ol className="mt-3 space-y-2">
           {b.x.map((li, i) => (
             <li key={i} className={`flex gap-3 ${BODY}`}>
-              <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-mint-d text-xs font-semibold text-white">
+              <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-semibold text-brand-foreground">
                 {i + 1}
               </span>
               <span>{inline(li)}</span>
@@ -63,7 +63,7 @@ function Block({ b }: { b: CgvBlock }) {
         <div className="mt-4 overflow-x-auto rounded-2xl border border-border">
           <table className="w-full min-w-[520px] border-collapse text-left">
             <thead>
-              <tr className="bg-mint/25">
+              <tr className="bg-highlight/60">
                 {b.head.map((h) => (
                   <th
                     key={h}
@@ -96,9 +96,9 @@ export default function CgvPage() {
     <main className="flex min-h-dvh flex-col">
       <NavBar />
 
-      <section className="mx-auto w-full max-w-3xl px-4 pt-14 pb-6 text-center md:pt-20">
+      <section className="grid-bg mx-auto w-full max-w-3xl px-4 pt-14 pb-6 text-center md:pt-20">
         <h1 className="text-balance text-4xl font-bold tracking-[-0.04em] md:text-5xl md:leading-[1.1]">
-          Conditions générales de <span className="hl-mint">vente</span>
+          Conditions générales de <span className="hl">vente</span>
         </h1>
         <p className="mx-auto mt-4 max-w-xl text-balance text-muted-foreground">
           L’École des Monteurs — Baptiste Bolgari, entrepreneur individuel.
@@ -112,9 +112,9 @@ export default function CgvPage() {
               <li key={a.n}>
                 <a
                   href={`#article-${a.n}`}
-                  className="flex h-full items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3.5 text-[15px] font-medium transition-transform duration-200 hover:-translate-y-0.5 hover:border-mint-d"
+                  className="flex h-full items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3.5 text-[15px] font-medium transition-transform duration-200 hover:-translate-y-0.5 hover:border-soft"
                 >
-                  <span className="flex size-[26px] shrink-0 items-center justify-center rounded-full bg-mint-d text-xs font-semibold text-white">
+                  <span className="flex size-[26px] shrink-0 items-center justify-center rounded-full bg-brand text-xs font-semibold text-brand-foreground">
                     {a.n}
                   </span>
                   {a.title}
@@ -132,7 +132,7 @@ export default function CgvPage() {
               className="scroll-mt-6 rounded-3xl border border-border bg-card p-6 md:p-9"
             >
               <h2 className="flex items-start gap-3 text-2xl font-bold leading-tight tracking-[-0.035em] md:text-[28px]">
-                <span className="mt-[0.2em] h-[1em] w-1.5 shrink-0 rounded-sm bg-mint-d" />
+                <span className="mt-[0.2em] h-[1em] w-1.5 shrink-0 rounded-sm bg-brand" />
                 <span>
                   Article {a.n} — {a.title}
                 </span>

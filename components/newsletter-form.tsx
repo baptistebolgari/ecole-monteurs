@@ -35,24 +35,24 @@ export function NewsletterForm({ className }: { className?: string }) {
 
   return (
     <section className={cn("mx-auto w-full max-w-2xl px-4 pb-8", className)}>
-      <div className="relative isolate flex flex-col items-center gap-4 overflow-hidden rounded-3xl bg-foreground px-6 py-8 text-center text-background sm:px-10">
+      <div className="relative isolate flex flex-col items-center gap-4 overflow-hidden rounded-3xl bg-primary px-6 py-8 text-center text-primary-foreground sm:px-10">
         <div
           aria-hidden
-          className="pointer-events-none absolute -top-24 left-1/2 -z-10 h-48 w-2/3 -translate-x-1/2 rounded-full bg-mint-d/40 blur-[80px]"
+          className="pointer-events-none absolute -top-24 left-1/2 -z-10 h-48 w-2/3 -translate-x-1/2 rounded-full bg-soft/40 blur-[80px]"
         />
         <h2 className="text-balance text-xl font-bold tracking-[-0.04em] sm:text-2xl">
-          Rejoins <span className="text-mint">+1&nbsp;900 passionnés</span> de
+          Rejoins <span className="font-serif text-[1.18em] font-normal italic">+1&nbsp;900 passionnés</span> de
           montage vidéo&nbsp;!
         </h2>
-        <p className="max-w-lg text-balance text-sm text-background/70 sm:text-base">
+        <p className="max-w-lg text-balance text-sm text-primary-foreground/70 sm:text-base">
           Chaque semaine, je te partage mon expérience de monteur vidéo
           YouTube professionnel, mes meilleurs conseils, ou encore des
           inspirations&nbsp;!
         </p>
 
         {status === "done" ? (
-          <p className="inline-flex items-center gap-2 rounded-xl border border-mint/40 bg-mint/15 px-4 py-3 font-medium">
-            <Check className="size-4 text-mint" />
+          <p className="inline-flex items-center gap-2 rounded-xl border border-primary-foreground/25 bg-primary-foreground/10 px-4 py-3 font-medium">
+            <Check className="size-4" />
             C&apos;est noté, tu es inscrit !
           </p>
         ) : (
@@ -71,12 +71,12 @@ export function NewsletterForm({ className }: { className?: string }) {
               placeholder="votre@email.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="h-11 flex-1 rounded-xl border border-background/15 bg-background/10 px-4 text-base text-background outline-none transition-colors placeholder:text-background/50 focus:border-mint focus:ring-[3px] focus:ring-mint/25"
+              className="h-11 flex-1 rounded-xl border border-primary-foreground/20 bg-primary-foreground/10 px-4 text-base text-primary-foreground outline-none transition-colors placeholder:text-primary-foreground/50 focus:border-soft focus:ring-[3px] focus:ring-soft/35"
             />
             <Button
               type="submit"
               disabled={status === "loading"}
-              className="bg-mint text-[#131316] hover:bg-mint"
+              className="bg-background text-primary hover:bg-background"
             >
               {status === "loading" ? "Inscription…" : "Je m'inscris"}
               {status !== "loading" && <ArrowRight className="size-4" />}
@@ -87,7 +87,7 @@ export function NewsletterForm({ className }: { className?: string }) {
         {status === "error" && (
           <p className="text-sm text-[#f0a48e]">{error}</p>
         )}
-        <p className="max-w-md text-xs text-background/50">
+        <p className="max-w-md text-xs text-primary-foreground/50">
           Désinscription en 1 clic.
         </p>
       </div>

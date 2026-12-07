@@ -31,7 +31,7 @@ export default function AboutSection() {
                 alt=""
                 className="size-9 rounded-full border-[3px] border-background object-cover"
               />
-              <div className="flex size-9 items-center justify-center rounded-full border-[3px] border-background bg-mint-d text-[11px] font-semibold text-white">
+              <div className="flex size-9 items-center justify-center rounded-full border-[3px] border-background bg-brand text-[11px] font-semibold text-brand-foreground">
                 80+
               </div>
             </div>
@@ -45,7 +45,7 @@ export default function AboutSection() {
           </span>
           <h2 className="text-3xl font-bold tracking-[-0.04em] text-foreground">
             Baptiste, le fondateur de{" "}
-            <span className="hl-mint">l’école</span>
+            <span className="accent-serif">l’école</span>
           </h2>
           <p className="mt-6">
             Baptiste est le monteur de Marketing Mania depuis plus de 4 ans,
@@ -62,7 +62,7 @@ export default function AboutSection() {
           </p>
           <a
             href="https://www.ecole-monteurs.com/video"
-            className="mt-8 inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-[0_18px_32px_-16px_rgba(0,0,0,0.55)] transition hover:-translate-y-0.5"
+            className="mt-8 inline-flex h-11 items-center gap-2 rounded-[10px] bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-[0_18px_32px_-18px_rgba(54,42,34,0.65)] transition hover:-translate-y-0.5"
           >
             Découvrir la méthode <ArrowRight className="size-4" />
           </a>
