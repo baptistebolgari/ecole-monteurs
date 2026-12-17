@@ -49,7 +49,7 @@ export const CGV: CgvArticle[] = [
           "**Version applicable :** celle en vigueur à la date de la commande. Les CGV sont accessibles en permanence sur ecole-monteurs.fr et jointes à l'e-mail de confirmation.",
           "**Consommateur ou professionnel :** certaines clauses ne visent que le consommateur (personne physique qui achète hors de son activité professionnelle) ou que le professionnel (par exemple un monteur déjà immatriculé qui achète pour son activité). Chaque article le précise.",
           "**Offres concernées :** l'« Accompagnement » (programme de 90 jours avec 12 coachings, article 3) et toute autre offre de l'École (formule allégée, contenu seul…). Le contenu exact de chaque offre figure sur sa page de vente ou son bon de commande.",
-          "**Garanties :** la Garantie Première Mission (articles 8.1 à 8.5) s'applique uniquement à l'Accompagnement à 12 coachings. La garantie remboursement 14 jours (article 8.6) s'applique uniquement à la formation vendue seule, sans coaching.",
+          "**Garanties :** le droit de rétractation de 14 jours (article 6) s'applique à toutes les offres. La Garantie Première Mission (articles 8.1 à 8.5) s'applique uniquement à l'Accompagnement à 12 coachings.",
         ],
       },
     ],
@@ -275,26 +275,6 @@ export const CGV: CgvArticle[] = [
         t: "p",
         x: "La Garantie Première Mission s'applique uniquement à l'Accompagnement de 12 coachings et ne couvre aucune autre offre de l'École. Elle joue une seule fois par Élève. C'est une garantie commerciale : elle s'ajoute aux droits légaux de l'Élève (rétractation, conformité, article 13) et ne les réduit pas.",
       },
-      { t: "h", x: "8.6 Garantie remboursement 14 jours (formation sans coaching)" },
-      {
-        t: "p",
-        x: "Cette garantie s'applique à la formation vendue seule, sans coaching. L'Élève peut se faire rembourser les sommes versées si les deux conditions suivantes sont réunies :",
-      },
-      {
-        t: "ol",
-        x: [
-          "La demande est envoyée dans les 14 jours suivant l'achat.",
-          "L'Élève a regardé moins de 20 % de la formation. S'il en a regardé 20 % ou plus dans ces 14 jours, il ne peut pas être remboursé au titre de cette garantie.",
-        ],
-      },
-      {
-        t: "p",
-        x: "La part regardée est mesurée à partir de la progression enregistrée sur la plateforme. La demande s'envoie par e-mail à contact@ecole-monteurs.fr. Le remboursement intervient sous 14 jours, par le même moyen de paiement. Les échéances restantes sont annulées et l'accès à la formation est fermé.",
-      },
-      {
-        t: "p",
-        x: "C'est une garantie commerciale : elle s'ajoute aux droits légaux de l'Élève et ne les réduit pas. En particulier, la limite de 20 % ne s'applique pas au droit de rétractation prévu à l'article 6.",
-      },
     ],
   },
   {
@@ -325,8 +305,8 @@ export const CGV: CgvArticle[] = [
         x: [
           "L'Élève reçoit un droit d'utilisation personnel, non exclusif et non cessible, limité à sa propre formation.",
           "Il est interdit de télécharger, copier, enregistrer, revendre ou diffuser tout ou partie de ces contenus, y compris les coachings.",
-          "Les montages réalisés par l'Élève lui appartiennent. L'École ne peut les montrer publiquement (réseaux sociaux, publicités) qu'avec son accord écrit.",
-          "Tout témoignage de l'Élève n'est utilisé qu'avec son accord écrit, recueilli séparément.",
+          "Les montages réalisés par l'Élève lui appartiennent. L'Élève autorise toutefois l'École, à titre gratuit, à reproduire et à diffuser ces montages pour promouvoir l'École (site, réseaux sociaux, publicités), dans le monde entier et pendant 5 ans, avec la mention de son prénom. Cette autorisation porte uniquement sur les éléments dont l'Élève détient les droits.",
+          "Tout témoignage de l'Élève, ainsi que tout extrait de coaching où il apparaît, n'est utilisé qu'avec son accord, donné par formulaire électronique ou par message. L'Élève peut retirer cet accord à tout moment.",
         ],
       },
     ],
