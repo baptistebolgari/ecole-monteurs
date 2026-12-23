@@ -6,9 +6,13 @@ const avatars = [
   "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=100&h=100",
 ];
 
-export function FounderSection() {
+export function FounderSection({
+  title = "Votre enseignant",
+}: {
+  title?: string;
+} = {}) {
   return (
-    <Section title="Votre enseignant">
+    <Section title={title}>
       <div className="grid items-center gap-8 md:grid-cols-[minmax(0,260px)_1fr] md:gap-10">
         <div className="relative mx-auto w-full max-w-xs overflow-hidden rounded-2xl shadow-2xl shadow-black/20 md:mx-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}

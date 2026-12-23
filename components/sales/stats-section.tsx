@@ -28,9 +28,13 @@ const stats = [
   },
 ];
 
-export function StatsSection() {
+export function StatsSection({
+  title = "La creator economy a besoin de vous",
+}: {
+  title?: string;
+} = {}) {
   return (
-    <Section title="La creator economy a besoin de vous">
+    <Section title={title}>
       <p>
         <Strong>
           Derrière la plupart des vidéos publiées sur les réseaux : il y a un

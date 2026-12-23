@@ -78,7 +78,17 @@ const CASES: VideoCase[] = [
   },
 ];
 
-function VideoPlayer({ id, name, thumb }: { id: string; name: string; thumb: string }) {
+function VideoPlayer({
+  id,
+  name,
+  thumb,
+  compact,
+}: {
+  id: string;
+  name: string;
+  thumb: string;
+  compact?: boolean;
+}) {
   const [playing, setPlaying] = useState(false);
 
   return (
@@ -105,8 +115,12 @@ function VideoPlayer({ id, name, thumb }: { id: string; name: string; thumb: str
             className="absolute inset-0 size-full object-cover"
           />
           <span className="absolute inset-0 bg-[#1d1713]/5 transition-colors group-hover:bg-transparent" />
-          <span className="relative flex size-[68px] items-center justify-center rounded-full bg-background text-foreground shadow-[0_12px_30px_-8px_rgba(0,0,0,0.45)] transition-transform group-hover:scale-110">
-            <Play className="ml-1 size-6 fill-current" />
+          <span
+            className={`relative flex items-center justify-center rounded-full bg-background text-foreground shadow-[0_12px_30px_-8px_rgba(0,0,0,0.45)] transition-transform group-hover:scale-110 ${compact ? "size-12" : "size-[68px]"}`}
+          >
+            <Play
+              className={`fill-current ${compact ? "ml-0.5 size-4" : "ml-1 size-6"}`}
+            />
           </span>
         </button>
       )}
@@ -114,22 +128,42 @@ function VideoPlayer({ id, name, thumb }: { id: string; name: string; thumb: str
   );
 }
 
-export default function VideoTestimonials() {
+export default function VideoTestimonials({
+  compact = false,
+}: {
+  compact?: boolean;
+} = {}) {
   return (
-    <div className="mx-auto mb-12 grid w-full max-w-xl grid-cols-1 gap-5 sm:mb-16 lg:max-w-6xl lg:grid-cols-3">
+    <div
+      className={
+        compact
+          ? "-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:mx-auto md:grid md:max-w-4xl md:grid-cols-3 md:gap-4 md:overflow-visible md:px-0"
+          : "mx-auto mb-12 grid w-full max-w-xl grid-cols-1 gap-5 sm:mb-16 lg:max-w-6xl lg:grid-cols-3"
+      }
+    >
       {CASES.map((c) => (
         <article
           key={c.id}
-          className="flex flex-col overflow-hidden rounded-3xl border border-border bg-card"
+          id={compact ? `temoignage-${c.name.toLowerCase()}` : undefined}
+          className={`flex flex-col overflow-hidden border border-border bg-card ${compact ? "scroll-mt-44 md:scroll-mt-36 w-[72%] max-w-[270px] shrink-0 snap-start rounded-2xl md:w-auto md:max-w-none" : "rounded-3xl"}`}
         >
-          <VideoPlayer id={c.id} name={c.name} thumb={c.thumb} />
-          <div className="flex flex-1 flex-col p-6">
-            <h3 className="text-lg leading-snug font-semibold tracking-tight">
+          <VideoPlayer
+            id={c.id}
+            name={c.name}
+            thumb={c.thumb}
+            compact={compact}
+          />
+          <div className={`flex flex-1 flex-col ${compact ? "p-3.5 md:p-4" : "p-6"}`}>
+            <h3
+              className={`leading-snug font-semibold tracking-tight ${compact ? "text-[15px] [&_span]:text-xs" : "text-lg"}`}
+            >
               {c.title}
             </h3>
-            <ul className="mt-4 flex flex-col gap-3 text-[15px] leading-relaxed text-muted-foreground">
+            <ul
+              className={`flex-col leading-relaxed text-muted-foreground ${compact ? "mt-3 hidden gap-2 text-[13px] md:flex" : "mt-4 flex gap-3 text-[15px]"}`}
+            >
               {c.points.map((p) => (
-                <li key={p.lead} className="flex gap-3">
+                <li key={p.lead} className={`flex ${compact ? "gap-2" : "gap-3"}`}>
                   <ArrowRight className="mt-1 size-4 shrink-0 text-brand" />
                   <span>
                     <b className="hl font-semibold">

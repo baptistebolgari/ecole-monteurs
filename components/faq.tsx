@@ -10,10 +10,16 @@ import { motion } from "framer-motion";
 
 export default function Faq({
   showCallCta = false,
+  items,
+  className = "py-28",
 }: {
   showCallCta?: boolean;
+  /** Remplace les questions par défaut. */
+  items?: { title: string; content: React.ReactNode }[];
+  /** Marges verticales. */
+  className?: string;
 }) {
-  const accordionItems = [
+  const defaultItems = [
     {
       title: "La formation est-elle adaptée si je débute ?",
       content: (
@@ -252,6 +258,8 @@ export default function Faq({
     },
   ];
 
+  const accordionItems = items ?? defaultItems;
+
   return (
     <motion.section
       id="faq"
@@ -262,7 +270,7 @@ export default function Faq({
       }}
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: 0.5, type: "spring", bounce: 0 }}
-      className="relative w-full max-w-(--breakpoint-xl) mx-auto px-4 py-28 gap-5 md:px-8 flex flex-col justify-center items-center"
+      className={`relative w-full max-w-(--breakpoint-xl) mx-auto px-4 gap-5 md:px-8 flex flex-col justify-center items-center ${className}`}
     >
       <div className="flex flex-col gap-3 justify-center items-center">
         <h4 className="text-2xl font-bold tracking-[-0.04em] sm:text-3xl">

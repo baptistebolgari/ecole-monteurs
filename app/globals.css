@@ -201,6 +201,24 @@ h2 {
   }
 }
 
+/* Quadrillage serré, très fondu sur les côtés (héros de /demarrer) */
+.grid-bg.grid-bg-serre::before {
+  opacity: 0.6;
+  background-size: 16px 16px;
+  -webkit-mask-image: radial-gradient(ellipse 40% 68% at 50% 45%, #000 0%, transparent 100%);
+  mask-image: radial-gradient(ellipse 40% 68% at 50% 45%, #000 0%, transparent 100%);
+}
+.dark .grid-bg.grid-bg-serre::before {
+  opacity: 0.3;
+}
+@media (max-width: 640px) {
+  .grid-bg.grid-bg-serre::before {
+    background-size: 12px 12px;
+    -webkit-mask-image: radial-gradient(ellipse 58% 62% at 50% 45%, #000 0%, transparent 100%);
+    mask-image: radial-gradient(ellipse 58% 62% at 50% 45%, #000 0%, transparent 100%);
+  }
+}
+
 /* Footer : fond en halo et grand nom qui s'efface */
 .site-foot {
   container-type: inline-size;
