@@ -124,7 +124,7 @@ const bonuses = [
 
 export function Program() {
   return (
-    <div className="w-full">
+    <div id="programme" className="w-full">
       <DotMatrixFeatureAccordion
         className="pb-6! sm:pb-8!"
         interval={10000}
@@ -176,7 +176,7 @@ export function Program() {
           />
         </div>
       </div>
-      <div className="mx-auto max-w-3xl px-4 pb-10 text-center">
+      <div className="mx-auto max-w-3xl px-4 text-center">
         {/* Panneau inversé, comme l’encadré « 1 à 3 clients » */}
         <div className="rounded-2xl border border-white/10 bg-[radial-gradient(120%_150%_at_0%_0%,#2f7a52_0%,#17533a_52%,#0a2b1e_100%)] px-5 py-5 shadow-[0_14px_30px_-18px_rgba(23,83,58,0.55)]">
           <p className="text-lg leading-tight font-semibold tracking-tight text-white">

@@ -277,3 +277,29 @@ h2 {
   line-height: inherit;
   letter-spacing: -0.02em;
 }
+
+/* /demarrer : blocs resserrés. --bloc vaut la moitié de l'écart entre deux blocs. */
+.titres-vente {
+  --bloc: 1.75rem;
+}
+@media (min-width: 640px) {
+  .titres-vente {
+    --bloc: 2.5rem;
+  }
+}
+.titres-vente > section:not(:first-of-type),
+.titres-vente > div > section:first-child {
+  padding-block: var(--bloc);
+}
+/* Vidéos puis avis défilants : un seul bloc. */
+.titres-vente > section.bloc-videos {
+  padding-bottom: 0;
+}
+.titres-vente > section:has(.edm-rangee) {
+  padding-top: 1rem;
+}
+/* Les titres restent sous le bandeau quand un bouton y descend. */
+.titres-vente > #offres,
+.titres-vente > #programme {
+  scroll-margin-top: 3.5rem;
+}

@@ -11,6 +11,10 @@ interface PricingCardProps {
   title: string;
   price?: string;
   priceDescription?: string;
+  /** Plein tarif, affiché barré à côté du prix. */
+  oldPrice?: string;
+  /** Pastille au-dessus du prix, pour une offre limitée. */
+  badge?: string;
   description: React.ReactNode;
   features?: string[];
   /** Éléments non compris dans cette version : affichés barrés. */
@@ -42,6 +46,8 @@ const PricingCard = React.forwardRef<HTMLDivElement, PricingCardProps>(
       title,
       price,
       priceDescription,
+      oldPrice,
+      badge,
       description,
       features,
       excluded,
@@ -72,6 +78,19 @@ const PricingCard = React.forwardRef<HTMLDivElement, PricingCardProps>(
             <h3 className="text-xl font-semibold">{title}</h3>
             {price && (
               <div className="mt-2">
+                {badge && (
+                  <p className="mb-2">
+                    <span className="inline-block rounded-full border border-white/10 bg-[radial-gradient(120%_150%_at_0%_0%,#8a2b2b_0%,#5a1616_52%,#2e0b0b_100%)] px-3 py-1 text-xs font-semibold text-white">
+                      {badge}
+                    </span>
+                  </p>
+                )}
+                {oldPrice && (
+                  <s className={cn("mr-2 text-2xl font-medium", soft)}>
+                    <span className="sr-only">Plein tarif : </span>
+                    {oldPrice}
+                  </s>
+                )}
                 <span className="text-4xl font-bold">{price}</span>
                 <p className={cn("text-sm", soft)}>
                   {priceDescription}

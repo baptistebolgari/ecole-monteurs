@@ -16,6 +16,7 @@ import { CurvedStrip } from "@/components/sales/curved-strip";
 import { ThemeToggle } from "@/components/sales/theme-toggle";
 import { BoutonOffres, Offres } from "@/components/sales/offres";
 import { Program } from "@/components/sales/program";
+import { BandeauLancement } from "@/components/sales/bandeau-lancement";
 
 // Les accents de cette page sont en Inter italique : le vrai dessin, pas un faux penché.
 const interItalic = Inter({
@@ -103,6 +104,7 @@ export default function DemarrerPage() {
     <main
       className={`titres-vente ${interItalic.variable} flex min-h-dvh flex-col`}
     >
+      <BandeauLancement />
       <div className="hidden md:block">
         <ThemeToggle />
       </div>
@@ -320,7 +322,7 @@ export default function DemarrerPage() {
 
       <Offres />
 
-      <section className="mx-auto w-full max-w-4xl px-4 pt-10 sm:pt-16">
+      <section className="bloc-videos mx-auto w-full max-w-4xl px-4">
         <h2 className="mb-6 text-center text-3xl font-medium tracking-tighter text-foreground sm:text-4xl">
           Ils ont rejoint{" "}
           <span className="hl whitespace-nowrap">l’École des Monteurs</span>
@@ -378,7 +380,7 @@ export default function DemarrerPage() {
 
       <Faq items={faq} className="py-12 sm:py-20" />
 
-      <BoutonOffres className="pb-12" />
+      <BoutonOffres className="pb-6" />
 
       <Footer showFacebookDisclaimer={false} />
     </main>
