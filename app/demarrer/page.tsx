@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import { Check, X } from "lucide-react";
 import VideoTestimonials from "@/components/ui/video-testimonials";
 import { TestimonialsMarquee } from "@/components/sales/testimonials-marquee";
@@ -15,6 +16,14 @@ import { CurvedStrip } from "@/components/sales/curved-strip";
 import { ThemeToggle } from "@/components/sales/theme-toggle";
 import { BoutonOffres, Offres } from "@/components/sales/offres";
 import { Program } from "@/components/sales/program";
+
+// Les accents de cette page sont en Inter italique : le vrai dessin, pas un faux penché.
+const interItalic = Inter({
+  subsets: ["latin"],
+  style: "italic",
+  axes: ["opsz"],
+  variable: "--font-inter-italic",
+});
 
 export const metadata: Metadata = {
   title: "Apprends le montage vidéo YouTube | L’École des Monteurs",
@@ -91,7 +100,9 @@ const faq = [
 
 export default function DemarrerPage() {
   return (
-    <main className="titres-vente flex min-h-dvh flex-col">
+    <main
+      className={`titres-vente ${interItalic.variable} flex min-h-dvh flex-col`}
+    >
       <div className="hidden md:block">
         <ThemeToggle />
       </div>

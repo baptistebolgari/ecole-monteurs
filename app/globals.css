@@ -264,3 +264,16 @@ h2 {
     text-align: left;
   }
 }
+
+/* /demarrer : une seule police, Inter. Les mots mis en avant passent en italique. */
+.titres-vente .accent-serif,
+.titres-vente :is(h1, h2) .hl {
+  font-family: var(--font-inter-italic), var(--font-inter), sans-serif;
+  font-style: italic;
+}
+.titres-vente .accent-serif {
+  font-size: 1em;
+  font-weight: 600;
+  line-height: inherit;
+  letter-spacing: -0.02em;
+}
