@@ -136,7 +136,7 @@ export default function DemarrerPage() {
         </p>
         <p>
           Dès qu’un créateur commence à gagner de l’argent, la première chose
-          qu’il cherche à déléguer, c’est le montage.
+          qu’il cherche à déléguer, <Strong>c’est le montage.</Strong>
         </p>
         <p>Mais il se heurte à un mur.</p>
         <p>
@@ -150,7 +150,9 @@ export default function DemarrerPage() {
             "gère un projet de façon fiable et professionnelle,",
           ]}
         />
-        <p>c’est presque impossible.</p>
+        <p>
+          <Strong>c’est presque impossible.</Strong>
+        </p>
         <p>Voilà quelques exemples de messages que je reçois toutes les semaines :</p>
         <div className="mx-auto flex w-full max-w-[260px] flex-col gap-3 sm:max-w-sm sm:gap-4">
           {[
@@ -176,7 +178,7 @@ export default function DemarrerPage() {
             />
           ))}
         </div>
-        <p>Et quand un créateur trouve ce monteur, il ne le lâche plus.</p>
+        <p>Et quand un créateur trouve ce monteur, <Strong>il ne le lâche plus.</Strong></p>
         <p>
           Un bon monteur est complet avec 1 à 3 clients. Il sort du marché.
           Pendant ce temps, la demande continue d’augmenter.
@@ -219,15 +221,18 @@ export default function DemarrerPage() {
         </p>
         <p>
           D’autres, à l’inverse, ont pour vocation à grossir et ne
-          disparaîtront pas. C’est le cas du montage vidéo. Tu es au tout
+          disparaîtront pas. <Strong>C’est le cas du montage vidéo.</Strong> Tu es au tout
           début d’une belle aventure.
         </p>
         <p>
           Saute maintenant sur cette opportunité, et tu t’assureras une
           avance considérable sur la concurrence. Bien sûr, il y aura toujours
           de la place plus tard. Je suis prêt à parier qu’il manquera toujours
-          d’excellents monteurs vidéo. Mais plus tôt tu arriveras sur le
-          marché, et plus grandes seront tes opportunités.
+          d’excellents monteurs vidéo.{" "}
+          <Strong>
+            Mais plus tôt tu arriveras sur le marché, et plus grandes seront tes
+            opportunités.
+          </Strong>
         </p>
         <p>
           Tu pourras devenir avec moins d’effort une référence, et choisir tes

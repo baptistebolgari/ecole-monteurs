@@ -166,7 +166,11 @@ export function Program() {
             </span>
           </p>
           <p className="mt-2 text-sm leading-relaxed text-balance text-white/75">
-            Tu poses ta question, tu reçois une réponse en vidéo. Un doute sur
+            Tu poses ta question,{" "}
+            <strong className="font-semibold text-white">
+              tu reçois une réponse en vidéo.
+            </strong>{" "}
+            Un doute sur
             le logiciel, un retour sur l’intro de ton montage.
           </p>
           <p className="mt-3 border-t border-white/15 pt-3 text-sm font-semibold text-white">
