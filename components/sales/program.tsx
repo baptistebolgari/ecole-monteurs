@@ -156,6 +156,26 @@ export function Program() {
           </div>
         ))}
       </div>
+      <div className="mx-auto w-full max-w-3xl px-4 pb-4">
+        <div className="rounded-3xl border border-border bg-card p-5 text-center sm:p-6">
+          <h3 className="text-lg font-semibold text-foreground">
+            Un <span className="accent-serif">certificat</span> à la fin
+          </h3>
+          <p className="mt-2 text-balance text-muted-foreground">
+            Quand tu as suivi tout le programme, tu reçois un certificat de
+            réussite à ton nom.
+          </p>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/certificat.webp"
+            alt="Exemple de certificat de réussite de l’École des Monteurs"
+            width={1260}
+            height={886}
+            loading="lazy"
+            className="mx-auto mt-4 h-auto w-full max-w-lg rounded-xl border border-border shadow-sm"
+          />
+        </div>
+      </div>
       <div className="mx-auto max-w-3xl px-4 pb-10 text-center">
         {/* Panneau inversé, comme l’encadré « 1 à 3 clients » */}
         <div className="rounded-2xl border border-white/10 bg-[radial-gradient(120%_150%_at_0%_0%,#2f7a52_0%,#17533a_52%,#0a2b1e_100%)] px-5 py-5 shadow-[0_14px_30px_-18px_rgba(23,83,58,0.55)]">
