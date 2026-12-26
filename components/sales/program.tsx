@@ -94,8 +94,24 @@ const features: DotMatrixFeature[] = [
     ),
   },
   {
+    id: "ia",
+    title: "6. Démultiplie tes pouvoirs avec l’IA",
+    description: description(
+      "Les meilleurs outils du moment, des images cohérentes, des images fixes transformées en B-rolls, et la bonne musique trouvée vite.",
+      "À la fin, tu crées les plans qui te manquaient, sans les tourner.",
+    ),
+    color: "#6b5445",
+    snippet: (
+      <ModuleClip
+        module="ia"
+        height={448}
+        label="Des images et des B-rolls générés avec l’IA"
+      />
+    ),
+  },
+  {
     id: "formats",
-    title: "6. Monte chaque type de vidéo",
+    title: "7. Monte chaque type de vidéo",
     description: description(
       "Les codes de chaque format : short, storytelling, gaming, business, documentaire, vlog.",
       "À la fin, tu peux monter n’importe quel type de production en respectant ses codes.",
@@ -134,8 +150,8 @@ export function Program() {
           <>
             À l’intérieur de <span className="hl">l’École</span>
             <span className="mt-2 block text-[15px] font-normal leading-snug tracking-normal text-muted-foreground">
-              La méthode vidéo en 6 modules, avec les étapes à suivre sous
-              chaque vidéo.
+              6 modules de montage et 1 module IA, avec les étapes à suivre
+              sous chaque vidéo.
             </span>
           </>
         }

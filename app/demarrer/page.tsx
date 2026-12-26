@@ -320,6 +320,47 @@ export default function DemarrerPage() {
 
       <Program />
 
+      <Section
+        title={
+          <>
+            Et <span className="hl">l’IA</span>, elle ne va pas remplacer les
+            monteurs ?
+          </>
+        }
+      >
+        <p>C’est sans doute la question que tu te poses.</p>
+        <p>
+          L’IA change le métier, c’est certain. Elle génère des images, anime
+          des plans et aide à trouver une musique en un temps record.
+        </p>
+        <p>
+          Mais choisir quoi montrer, à quel moment couper et comment garder
+          l’attention, <Strong>ça reste ton travail de monteur.</Strong>
+        </p>
+        <p>
+          Celui qui maîtrise les deux part avec une longueur d’avance :{" "}
+          <Strong>
+            il va plus vite, et il crée des plans qu’il n’aurait pas pu tourner.
+          </Strong>
+        </p>
+        <p>
+          C’est pour ça qu’il existe la version <Strong>La méthode + l’IA.</Strong>{" "}
+          En plus de tout le montage, tu as :
+        </p>
+        <ArrowList
+          items={[
+            "le module IA : les meilleurs outils, des images cohérentes, des images fixes transformées en B-rolls et la recherche de musique,",
+            "le programme « L’IA pour les monteurs » : les assistants IA et les MCP, les modèles à connaître, où générer tes images et tes vidéos, et comment gérer les crédits sans te ruiner.",
+          ]}
+        />
+        <p>
+          <Strong>
+            Apprends à monter, et apprends à le faire avec les outils
+            d’aujourd’hui.
+          </Strong>
+        </p>
+      </Section>
+
       <Offres />
 
       <section className="bloc-videos mx-auto w-full max-w-4xl px-4">

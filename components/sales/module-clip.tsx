@@ -11,7 +11,7 @@ export function ModuleClip({
   height,
   label,
 }: {
-  module: number;
+  module: number | "ia";
   /** Hauteur de la vidéo, pour une largeur de 800 px. */
   height: number;
   label: string;
