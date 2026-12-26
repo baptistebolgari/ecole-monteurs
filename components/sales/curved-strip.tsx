@@ -103,7 +103,11 @@ export function CurvedStrip({
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       largeur = canvas.clientWidth;
       if (!largeur) return;
-      const tuileL = Math.min(Math.max(largeur * 0.34, 210), 360);
+      // Sur téléphone, des miniatures plus petites : environ trois à l’écran
+      const tuileL =
+        largeur < 640
+          ? Math.min(Math.max(largeur * 0.36, 140), 200)
+          : Math.min(Math.max(largeur * 0.34, 210), 360);
       tuileH = (tuileL * 9) / 16;
       hauteur = Math.ceil(tuileH * (1 + COURBE));
       canvas.style.height = `${hauteur}px`;
@@ -167,7 +171,7 @@ export function CurvedStrip({
       ref={ref}
       role="img"
       aria-label={label}
-      className="block h-[210px] w-full [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] sm:h-[314px]"
+      className="block h-[125px] w-full [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] sm:h-[314px]"
     />
   );
 }

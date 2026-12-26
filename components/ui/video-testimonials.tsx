@@ -28,7 +28,7 @@ const CASES: VideoCase[] = [
     points: [
       {
         lead: "Son premier client :",
-        text: "elle a appliqué la méthode de prospection de la formation. Elle a remonté l’intro d’une vidéo d’un créateur, puis la lui a envoyée par mail.",
+        text: "elle a appliqué la méthode de prospection de l’École. Elle a remonté l’intro d’une vidéo d’un créateur, puis la lui a envoyée par mail.",
       },
       {
         lead: "Son deuxième client :",

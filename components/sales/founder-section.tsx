@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Section } from "@/components/sales/prose";
 
 const avatars = [
@@ -8,8 +9,11 @@ const avatars = [
 
 export function FounderSection({
   title = "Votre enseignant",
+  children,
 }: {
   title?: string;
+  /** Remplace le texte de présentation à côté de la photo. */
+  children?: ReactNode;
 } = {}) {
   return (
     <Section title={title}>
@@ -44,21 +48,25 @@ export function FounderSection({
         </div>
 
         <div className="space-y-4">
-          <h3 className="text-lg font-semibold text-foreground">
-            Baptiste, le fondateur de l’école
-          </h3>
-          <p>
-            Baptiste est le monteur de Marketing Mania depuis plus de 4 ans,
-            l’une des plus grosses chaînes business en France (près de 500 000
-            abonnés). Il a monté plusieurs centaines de vidéos qui cumulent
-            environ 50 millions de vues. Il exerce toujours le métier au
-            quotidien et forme depuis 3 ans les élèves de l’École des Monteurs.
-          </p>
-          <p>
-            C’est lui qui a mis en place la méthode enseignée aux élèves pour
-            maîtriser le montage vidéo YouTube rapidement et être opérationnel
-            en 3 mois.
-          </p>
+          {children ?? (
+            <>
+              <h3 className="text-lg font-semibold text-foreground">
+                Baptiste, le fondateur de l’école
+              </h3>
+              <p>
+                Baptiste est le monteur de Marketing Mania depuis plus de 4 ans,
+                l’une des plus grosses chaînes business en France (près de 500 000
+                abonnés). Il a monté plusieurs centaines de vidéos qui cumulent
+                environ 50 millions de vues. Il exerce toujours le métier au
+                quotidien et forme depuis 3 ans les élèves de l’École des Monteurs.
+              </p>
+              <p>
+                C’est lui qui a mis en place la méthode enseignée aux élèves pour
+                maîtriser le montage vidéo YouTube rapidement et être opérationnel
+                en 3 mois.
+              </p>
+            </>
+          )}
         </div>
       </div>
     </Section>

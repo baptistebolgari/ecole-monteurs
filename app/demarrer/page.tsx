@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowRight, Check, X } from "lucide-react";
-import Partners from "@/components/partners";
+import { Check, X } from "lucide-react";
 import VideoTestimonials from "@/components/ui/video-testimonials";
 import { TestimonialsMarquee } from "@/components/sales/testimonials-marquee";
 import { FounderSection } from "@/components/sales/founder-section";
@@ -9,19 +8,18 @@ import Footer from "@/components/footer";
 import { Reveal } from "@/components/sales/reveal";
 import {
   ArrowList,
-  Callout,
   Section,
   Strong,
 } from "@/components/sales/prose";
-import { PricingBox } from "@/components/sales/pricing-box";
-import { CHECKOUT } from "@/lib/checkout-links";
 import { CurvedStrip } from "@/components/sales/curved-strip";
 import { ThemeToggle } from "@/components/sales/theme-toggle";
+import { BoutonOffres, Offres } from "@/components/sales/offres";
+import { Program } from "@/components/sales/program";
 
 export const metadata: Metadata = {
   title: "Apprends le montage vidéo YouTube | L’École des Monteurs",
   description:
-    "La formation vidéo de l’École des Monteurs pour apprendre le montage YouTube depuis zéro, à ton rythme.",
+    "La méthode vidéo de l’École des Monteurs pour apprendre le montage YouTube depuis zéro, à ton rythme.",
 };
 
 // Bande du haut de page : miniatures de vidéos YouTube.
@@ -41,89 +39,22 @@ const HERO = [
   srcPetit: `https://i.ytimg.com/vi/${id}/sddefault.jpg`,
 }));
 
-const PRIX = {
-  label: "",
-  cta: "Je rejoins l’École des Monteurs",
-  price: "47 €",
-  oldPrice: "97 €",
-  href: CHECKOUT.light,
-  guarantee: false,
-  installments: false,
-};
-
-const quotes = [
-  "« Je n’ai aucune connaissance. »",
-  "« Trop d’informations contradictoires, je ne sais pas par où commencer. »",
-  "« Trop de formations sur le web, je suis perdu. »",
-];
-
-const modules = [
-  {
-    title: "Enjeux et choix de tes armes",
-    text: "Quel logiciel choisir selon ta situation (Premiere Pro, DaVinci Resolve, CapCut, Final Cut Pro), et les 4 niveaux de matériel, du minimum viable au niveau expert.",
-    result:
-      "À la fin, tu sais exactement avec quoi commencer, sans dépenser plus que nécessaire.",
-  },
-  {
-    title: "Formate ton cerveau à la créativité",
-    text: "La matrice ANCA pour optimiser la rétention de n’importe quelle vidéo, la technique de la bulle pour être créatif à la demande, et la méthode pour développer ton 3ème œil de monteur.",
-    result:
-      "À la fin, tu comprends ce qui retient un spectateur, et tu ne dépends plus de l’inspiration.",
-  },
-  {
-    title: "Maîtrise les bases du montage",
-    text: "Le logiciel repris de zéro, les bons réglages pour chaque projet, et une ressource pour utiliser n’importe quel effet même avec un ordinateur modeste.",
-    result: "À la fin, tu es prêt à monter un projet de A à Z.",
-  },
-  {
-    title: "Divise ton temps de montage par 2",
-    text: "La méthode de l’armoire pour organiser tes projets, les raccourcis qui font gagner des heures, et comment dérusher une vidéo de 30 minutes en moins de 10 minutes.",
-    result:
-      "À la fin, les tâches répétitives vont vite, et tu gardes ton énergie pour la partie créative.",
-  },
-  {
-    title: "Le montage qui hypnotise ton audience",
-    text: "L’art du cut (savoir exactement où couper), les overlays, le choix des B-rolls, et le sound design qui crée l’ambiance.",
-    result:
-      "À la fin, tu sais créer un montage qui retient les spectateurs jusqu’au bout.",
-  },
-  {
-    title: "Monte chaque type de vidéo",
-    text: "Les codes de chaque format : short, storytelling, gaming, business, documentaire, vlog.",
-    result:
-      "À la fin, tu peux monter n’importe quel type de production en respectant ses codes.",
-  },
-];
-
-const bonuses = [
-  {
-    label: "Bonus 1",
-    title: "La boîte à outils",
-    text: "Les meilleures ressources pour trouver tes B-rolls, musiques, effets sonores, overlays, templates et plugins. Fini les heures perdues à chercher.",
-  },
-  {
-    label: "Bonus 2",
-    title: "Le montage d’une intro Marketing Mania, de A à Z",
-    text: "Tu regardes par-dessus mon épaule pendant que je transforme un rush brut en introduction pour une chaîne à 485 000 abonnés.",
-  },
-];
-
 const faq = [
   {
-    title: "La formation est-elle adaptée si je débute ?",
+    title: "La méthode est-elle adaptée si je débute ?",
     content: (
       <p>
-        Oui. La formation est un chemin structuré, qui part des bases du
+        Oui. La méthode est un chemin structuré, qui part des bases du
         logiciel et te montre comment créer un montage qui retient les
         spectateurs.
       </p>
     ),
   },
   {
-    title: "En quoi est-elle différente des autres formations au montage ?",
+    title: "En quoi est-elle différente des autres cours de montage ?",
     content: (
       <p>
-        La plupart des formations se concentrent sur la technique d’un
+        La plupart des cours se concentrent sur la technique d’un
         logiciel. Ici, tu apprends à monter des vidéos qui retiennent
         l’attention : le rythme, la coupe, les B-rolls, le sound design.
       </p>
@@ -133,10 +64,10 @@ const faq = [
     title: "Qu’est-ce qui change par rapport à l’accompagnement complet ?",
     content: (
       <p>
-        Cette version contient la formation au montage. Elle ne comprend ni les
-        coachings, ni le suivi de tes exercices, ni la méthode pour trouver des
-        clients, ni le module sur l’intelligence artificielle, ni le job board,
-        ni la communauté.
+        Les deux versions contiennent la méthode de montage, et la version
+        avec l’IA ajoute le module IA et le programme dédié à l’IA. Aucune des
+        deux ne comprend les coachings, le suivi de tes exercices, la méthode
+        pour trouver des clients, le job board ni la communauté.
       </p>
     ),
   },
@@ -157,7 +88,7 @@ const faq = [
     ),
   },
   {
-    title: "Puis-je financer la formation avec mon CPF ?",
+    title: "Puis-je financer la méthode avec mon CPF ?",
     content: <p>Non, le financement par CPF n’est pas possible.</p>,
   },
 ];
@@ -183,6 +114,7 @@ export default function DemarrerPage() {
                 logiciel de montage
               </span>
             </p>
+            <BoutonOffres className="mt-6" />
           </Reveal>
         </div>
         <div className="mx-auto mt-8 w-full max-w-[1400px] sm:mt-10">
@@ -246,52 +178,22 @@ export default function DemarrerPage() {
           Un bon monteur est complet avec 1 à 3 clients. Il sort du marché.
           Pendant ce temps, la demande continue d’augmenter.
         </p>
-        <Callout>
-          Pour toi, ça veut dire une chose : tu n’as pas besoin de centaines
-          de clients. <Strong>1 à 3 suffisent pour en vivre.</Strong>
-        </Callout>
-      </Section>
-
-      <Section title="Le vrai problème">
-        <p>
-          Si tu n’as pas encore commencé, ce n’est pas un manque de
-          motivation.
-        </p>
-        <p>Voici ce que des centaines de personnes nous ont écrit :</p>
-        <div className="grid gap-3">
-          {quotes.map((quote) => (
-            <blockquote
-              key={quote}
-              className="rounded-2xl border border-border bg-card p-5 text-foreground italic"
-            >
-              {quote}
-            </blockquote>
-          ))}
+        {/* Panneau inversé : marron foncé en dégradé, mélange Inter et Instrument Serif */}
+        <div className="mx-auto max-w-sm rounded-2xl border border-white/10 bg-[radial-gradient(120%_150%_at_0%_0%,#6b5445_0%,#362a22_52%,#1f1712_100%)] px-5 py-4 text-center shadow-[0_14px_30px_-18px_rgba(54,42,34,0.55)]">
+          <p className="text-[13px] leading-snug text-balance text-white/75">
+            Pour toi, ça veut dire{" "}
+            <span className="accent-serif whitespace-nowrap text-[#e6dfda]!">
+              une chose
+            </span>{" "}
+            : tu n’as pas besoin de centaines de clients.
+          </p>
+          <p className="mt-2 text-lg leading-tight font-semibold tracking-tight text-white">
+            1 à 3 suffisent pour{" "}
+            <span className="accent-serif whitespace-nowrap text-[#e6dfda]!">
+              en vivre.
+            </span>
+          </p>
         </div>
-        <p>Tu l’as peut-être vécu.</p>
-        <p>
-          Un tuto sur un effet. Un autre sur un logiciel différent. Un
-          troisième qui contredit le premier.
-        </p>
-        <p>
-          Des heures de vidéos regardées, et toujours la même question : par
-          quoi je commence ?
-        </p>
-        <p>
-          <Strong>Le problème n’est pas toi.</Strong> C’est que les tutos
-          t’apprennent à utiliser un logiciel. Personne ne t’apprend :
-        </p>
-        <ArrowList
-          items={[
-            "comment créer un montage qui retient les spectateurs jusqu’à la fin,",
-            "comment adapter ton montage aux codes d’une niche,",
-          ]}
-        />
-        <p>Or c’est exactement ce que les créateurs recherchent.</p>
-        <Callout>
-          Ce qu’il te manque, ce n’est pas plus d’informations.{" "}
-          <Strong>C’est un cadre.</Strong>
-        </Callout>
       </Section>
 
       <Section
@@ -344,177 +246,56 @@ export default function DemarrerPage() {
         <p>
           <Strong>Prends ta place, et surfe la vague.</Strong>
         </p>
+        <BoutonOffres className="px-0! pt-1" />
       </Section>
 
-      <PricingBox id="rejoindre" {...PRIX} />
-
-      <Section title="Ils partaient de zéro">
-        <div className="grid gap-4">
-          <div className="overflow-hidden rounded-3xl border border-border bg-card">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/students/laetitia-call.webp"
-              alt="Appel entre Baptiste et Laetitia, élève de l’École des Monteurs"
-              className="w-full"
-            />
-            <div className="p-5 sm:p-8">
-            <h3 className="text-lg font-semibold text-foreground">
-              Laetitia travaillait dans une grande surface.
-            </h3>
-            <p className="mt-3">
-              Elle n’avait jamais ouvert un logiciel de montage. Ses deux
-              peurs : que ce soit trop compliqué, et ne pas trouver de clients.
-            </p>
-            <div className="mt-4">
-              <ArrowList
-                items={[
-                  <>
-                    <Strong>Son premier client :</Strong> elle a appliqué la
-                    méthode de prospection de la formation. Elle a remonté
-                    l’intro d’une vidéo d’un créateur, puis la lui a envoyée par
-                    mail.
-                  </>,
-                  <>
-                    <Strong>Son deuxième client :</Strong> grâce aux missions
-                    relayées aux élèves.
-                  </>,
-                  <>
-                    <Strong>Aujourd’hui :</Strong> 3 clients réguliers
-                    (publicités, podcast, Reels) qui la payent 3 600 € par
-                    mois.
-                  </>,
-                ]}
-              />
-            </div>
-            <a
-              href="#temoignage-laetitia"
-              className="mt-4 inline-block py-1 text-[13px] text-muted-foreground underline underline-offset-4 hover:text-foreground"
-            >
-              Voir son témoignage
-            </a>
-            </div>
-          </div>
-          <div className="overflow-hidden rounded-3xl border border-border bg-card">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/students/vincent-call.webp"
-              alt="Appel entre Vincent, élève de l’École des Monteurs, et Baptiste"
-              className="w-full"
-            />
-            <div className="p-5 sm:p-8">
-            <h3 className="text-lg font-semibold text-foreground">
-              Vincent était au chômage.
-            </h3>
-            <p className="mt-3">
-              Avant, il était conseiller en insertion professionnelle. Il
-              n’avait jamais utilisé un vrai logiciel de montage.
-            </p>
-            <div className="mt-4">
-              <ArrowList
-                items={[
-                  <>
-                    <Strong>Son plus gros client :</Strong> une chaîne YouTube
-                    trouvée grâce à une annonce relayée aux élèves.
-                  </>,
-                  <>
-                    <Strong>Quelques mois plus tard :</Strong> il facturait
-                    1 000 € des vidéos de 25 minutes, montées en 5 jours.
-                  </>,
-                ]}
-              />
-            </div>
-            <a
-              href="#temoignage-vincent"
-              className="mt-4 inline-block py-1 text-[13px] text-muted-foreground underline underline-offset-4 hover:text-foreground"
-            >
-              Voir son témoignage
-            </a>
-            </div>
-          </div>
-        </div>
-        <p className="text-sm">
-          Laetitia et Vincent ont suivi l’accompagnement complet. Les
-          coachings, la méthode de prospection et les missions relayées aux
-          élèves ne sont pas inclus dans cette version.
-        </p>
-      </Section>
-
-      <Partners />
-
-      <TestimonialsMarquee />
-
-      <Section
-        eyebrow="L’École des Monteurs : la formation"
-        title="Ce que tu reçois"
-      >
-        <p>
-          <Strong>La formation vidéo</Strong>, avec les étapes à suivre sous
-          chaque vidéo.
-        </p>
-        <div className="space-y-4">
-          {modules.map((module, index) => (
-            <Reveal
-              key={module.title}
-              className="rounded-3xl border border-border bg-card p-5 sm:p-6"
-            >
-              <span className="text-xs font-semibold uppercase tracking-widest text-light">
-                Module {index + 1}
-              </span>
-              <h3 className="mt-1 text-lg font-semibold text-foreground">
-                {module.title}
-              </h3>
-              <p className="mt-2">{module.text}</p>
-              <p className="mt-3 flex gap-2 text-sm text-foreground">
-                <ArrowRight className="mt-0.5 size-4 shrink-0 text-light" />
-                {module.result}
-              </p>
-            </Reveal>
-          ))}
-        </div>
-
-        <h3 className="pt-4 text-xl font-semibold text-foreground">
-          Et en cas de question :
+      <FounderSection title="Qui je suis ?">
+        <h3 className="text-xl font-semibold text-foreground">
+          Salut, moi c’est <span className="accent-serif">Baptiste</span>.
         </h3>
-        <ArrowList
-          items={[
-            <>
-              <Strong>Les consultations, à vie.</Strong> Tu poses ta
-              question, tu reçois une réponse en vidéo. Un doute sur le
-              logiciel, un retour sur l’intro de ton montage.
-            </>,
-          ]}
-        />
-        <Callout>
-          <Strong>Accès à vie, y compris aux mises à jour.</Strong>
-        </Callout>
-      </Section>
+        <p>
+          Je monte les vidéos de Marketing Mania depuis plus de 4 ans, l’une
+          des plus grosses chaînes business en France (près de 500 000
+          abonnés). J’ai monté plusieurs centaines de vidéos, qui cumulent
+          environ 50 millions de vues.
+        </p>
+        <p>
+          Et je n’ai pas arrêté pour enseigner :{" "}
+          <strong className="font-semibold text-foreground">
+            je monte toujours, au quotidien.
+          </strong>{" "}
+          Ce que je t’apprends vient de mon propre travail, pas d’un manuel.
+        </p>
+        <p>
+          Depuis 3 ans, je forme des monteurs à l’École des Monteurs. J’ai
+          construit la méthode que tu vas suivre pour maîtriser le montage
+          YouTube rapidement et être opérationnel en 3 mois.
+        </p>
+        <p>
+          Tu n’as jamais ouvert un logiciel ? Aucun souci, je te prends par le
+          tout début.
+        </p>
+      </FounderSection>
 
-      <PricingBox {...PRIX} />
+      <Program />
 
-      <Section title="Les bonus">
-        <div className="grid gap-4 sm:grid-cols-2">
-          {bonuses.map((bonus) => (
-            <Reveal
-              key={bonus.title}
-              className="rounded-3xl border border-border bg-card p-5 sm:p-6"
-            >
-              <span className="text-xs font-semibold uppercase tracking-widest text-light">
-                {bonus.label}
-              </span>
-              <h3 className="mt-1 text-lg font-semibold text-foreground">
-                {bonus.title}
-              </h3>
-              <p className="mt-2">{bonus.text}</p>
-            </Reveal>
-          ))}
-        </div>
-      </Section>
+      <Offres />
+
+      <section className="mx-auto w-full max-w-4xl px-4 pt-10 sm:pt-16">
+        <h2 className="mb-6 text-center text-3xl font-medium tracking-tighter text-foreground sm:text-4xl">
+          Ils ont rejoint{" "}
+          <span className="hl whitespace-nowrap">l’École des Monteurs</span>
+        </h2>
+        <VideoTestimonials compact />
+      </section>
+
+      <TestimonialsMarquee titre={false} />
 
       <Section title="Est-ce fait pour toi ?">
         <div className="grid gap-4 md:grid-cols-2">
           <div className="rounded-3xl border border-border bg-card p-5 sm:p-6">
             <h3 className="font-semibold text-foreground">
-              Cette version est faite pour toi si :
+              La méthode est faite pour toi si :
             </h3>
             <ul className="mt-3 space-y-3">
               {[
@@ -547,23 +328,9 @@ export default function DemarrerPage() {
         </div>
       </Section>
 
-      <FounderSection title="Ton formateur" />
-
-      <PricingBox {...PRIX} />
-
-      <section className="mx-auto w-full max-w-4xl px-4 pt-10 sm:pt-16">
-        <h2 className="mb-6 text-center text-3xl font-medium tracking-tighter text-foreground sm:text-4xl">
-          Ils ont rejoint{" "}
-          <span className="hl whitespace-nowrap">l’École des Monteurs</span>
-        </h2>
-        <VideoTestimonials compact />
-      </section>
-
-      <TestimonialsMarquee titre={false} />
-
       <Faq items={faq} className="py-12 sm:py-20" />
 
-      <PricingBox showQuestionLink={false} {...PRIX} />
+      <BoutonOffres className="pb-12" />
 
       <Footer showFacebookDisclaimer={false} />
     </main>
