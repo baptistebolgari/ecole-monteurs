@@ -1,94 +1,7 @@
-import type { ReactNode } from "react";
-import {
-  CircleDashed,
-  Eye,
-  FolderTree,
-  Grid2x2,
-  Keyboard,
-  Laptop,
-  Play,
-  Scissors,
-  SlidersHorizontal,
-  Timer,
-  type LucideIcon,
-} from "lucide-react";
 import DotMatrixFeatureAccordion, {
   type DotMatrixFeature,
 } from "@/components/ui/dot-matrix-feature-accordion";
-
-// Vignettes posées sur les cartes de couleur : toujours blanches, en clair comme en sombre.
-function Card({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <div className="w-[min(288px,100%)] rounded-2xl bg-white p-3.5 text-left text-[#141110] shadow-[0_8px_28px_rgba(0,0,0,0.18)]">
-      <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-widest text-[#606060]">
-        {title}
-      </p>
-      {children}
-    </div>
-  );
-}
-
-function Lines({ items }: { items: [LucideIcon, string][] }) {
-  return (
-    <ul className="space-y-1.5">
-      {items.map(([Icon, label]) => (
-        <li key={label} className="flex items-center gap-2.5">
-          <span className="grid size-7 shrink-0 place-items-center rounded-full bg-[#362a22] text-white">
-            <Icon className="size-3.5" />
-          </span>
-          <span className="text-[13px] font-medium leading-tight">{label}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function Chips({ items }: { items: string[] }) {
-  return (
-    <ul className="flex flex-wrap gap-1.5">
-      {items.map((item) => (
-        <li
-          key={item}
-          className="rounded-full bg-[#efebe8] px-2.5 py-1 text-[12.5px] font-medium text-[#362a22]"
-        >
-          {item}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-// Trois pistes d'une timeline, coupées au même endroit.
-function Timeline() {
-  const tracks: [string, number[]][] = [
-    ["Overlays", [22, 34, 18]],
-    ["B-rolls", [40, 26, 24]],
-    ["Sound design", [30, 46, 16]],
-  ];
-  return (
-    <div className="space-y-1.5">
-      {tracks.map(([label, blocks]) => (
-        <div key={label} className="flex items-center gap-2">
-          <span className="w-[82px] shrink-0 text-[11.5px] font-medium text-[#606060]">
-            {label}
-          </span>
-          <span className="flex h-5 flex-1 gap-1">
-            {blocks.map((width, i) => (
-              <span
-                key={i}
-                className={`h-full rounded ${i === 1 ? "bg-[#362a22]" : "bg-[#b5a79d]"}`}
-                style={{ flexGrow: width }}
-              />
-            ))}
-          </span>
-        </div>
-      ))}
-      <p className="flex items-center gap-1.5 pt-1 text-[12.5px] font-medium">
-        <Scissors className="size-3.5" /> L’art du cut
-      </p>
-    </div>
-  );
-}
+import { ModuleClip } from "@/components/sales/module-clip";
 
 function description(text: string, result: string) {
   return (
@@ -109,11 +22,11 @@ const features: DotMatrixFeature[] = [
     ),
     color: "#362a22",
     snippet: (
-      <Card title="Quel logiciel pour toi ?">
-        <Chips
-          items={["Premiere Pro", "DaVinci Resolve", "CapCut", "Final Cut Pro"]}
-        />
-      </Card>
+      <ModuleClip
+        module={1}
+        height={418}
+        label="Le matériel et la configuration recommandée pour Premiere Pro"
+      />
     ),
   },
   {
@@ -125,15 +38,11 @@ const features: DotMatrixFeature[] = [
     ),
     color: "#7b6353",
     snippet: (
-      <Card title="Ta boîte à idées">
-        <Lines
-          items={[
-            [Grid2x2, "La matrice ANCA"],
-            [CircleDashed, "La technique de la bulle"],
-            [Eye, "Le 3ème œil du monteur"],
-          ]}
-        />
-      </Card>
+      <ModuleClip
+        module={2}
+        height={450}
+        label="Analyse d’une vidéo YouTube, puis de ses éléments visuels"
+      />
     ),
   },
   {
@@ -145,15 +54,11 @@ const features: DotMatrixFeature[] = [
     ),
     color: "#5c4739",
     snippet: (
-      <Card title="Un projet de A à Z">
-        <Lines
-          items={[
-            [Play, "Le logiciel depuis zéro"],
-            [SlidersHorizontal, "Les bons réglages"],
-            [Laptop, "Les effets, même sur un petit PC"],
-          ]}
-        />
-      </Card>
+      <ModuleClip
+        module={3}
+        height={446}
+        label="Prise en main de l’espace de travail de Premiere Pro"
+      />
     ),
   },
   {
@@ -165,15 +70,11 @@ const features: DotMatrixFeature[] = [
     ),
     color: "#45362c",
     snippet: (
-      <Card title="Va plus vite">
-        <Lines
-          items={[
-            [FolderTree, "La méthode de l’armoire"],
-            [Keyboard, "Les raccourcis clavier"],
-            [Timer, "30 min de rush en moins de 10"],
-          ]}
-        />
-      </Card>
+      <ModuleClip
+        module={4}
+        height={450}
+        label="Réglage de la couleur d’un plan dans Premiere Pro"
+      />
     ),
   },
   {
@@ -185,9 +86,11 @@ const features: DotMatrixFeature[] = [
     ),
     color: "#8a7262",
     snippet: (
-      <Card title="Ta timeline">
-        <Timeline />
-      </Card>
+      <ModuleClip
+        module={5}
+        height={446}
+        label="Montage d’un plan avec des effets sur la timeline"
+      />
     ),
   },
   {
@@ -199,18 +102,11 @@ const features: DotMatrixFeature[] = [
     ),
     color: "#2a201a",
     snippet: (
-      <Card title="Les formats">
-        <Chips
-          items={[
-            "Short",
-            "Storytelling",
-            "Gaming",
-            "Business",
-            "Documentaire",
-            "Vlog",
-          ]}
-        />
-      </Card>
+      <ModuleClip
+        module={6}
+        height={434}
+        label="Les formats abordés : short, storytelling, gaming, business"
+      />
     ),
   },
 ];
@@ -231,11 +127,12 @@ export function Program() {
     <div className="w-full">
       <DotMatrixFeatureAccordion
         className="pb-6! sm:pb-8!"
-        interval={6000}
+        interval={10000}
+        bare
         features={features}
         heading={
           <>
-            Ce que tu apprends dans l’École
+            Ce que tu apprends dans <span className="hl">l’École</span>
             <span className="mt-2 block text-[15px] font-normal leading-snug tracking-normal text-muted-foreground">
               La méthode vidéo en 6 modules, avec les étapes à suivre sous
               chaque vidéo.
@@ -261,10 +158,10 @@ export function Program() {
       </div>
       <div className="mx-auto max-w-3xl px-4 pb-10 text-center">
         {/* Panneau inversé, comme l’encadré « 1 à 3 clients » */}
-        <div className="rounded-2xl border border-white/10 bg-[radial-gradient(120%_150%_at_0%_0%,#6b5445_0%,#362a22_52%,#1f1712_100%)] px-5 py-5 shadow-[0_14px_30px_-18px_rgba(54,42,34,0.55)]">
+        <div className="rounded-2xl border border-white/10 bg-[radial-gradient(120%_150%_at_0%_0%,#2f7a52_0%,#17533a_52%,#0a2b1e_100%)] px-5 py-5 shadow-[0_14px_30px_-18px_rgba(23,83,58,0.55)]">
           <p className="text-lg leading-tight font-semibold tracking-tight text-white">
             Les consultations,{" "}
-            <span className="accent-serif whitespace-nowrap text-[#e6dfda]!">
+            <span className="accent-serif whitespace-nowrap text-white!">
               à vie.
             </span>
           </p>

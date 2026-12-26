@@ -240,3 +240,27 @@ h2 {
   -webkit-background-clip: text;
   background-clip: text;
 }
+
+/* Page de vente : la même signature pour tous les titres de partie */
+.titres-vente h2,
+.titres-vente #faq h4 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  text-align: center;
+  text-wrap: balance;
+}
+@media (min-width: 640px) {
+  .titres-vente h2,
+  .titres-vente #faq h4 {
+    font-size: 2rem;
+  }
+}
+/* Sur grand écran, le titre du programme reste aligné avec la liste des modules */
+@media (min-width: 768px) {
+  .titres-vente h2[data-dmfa="heading"] {
+    font-size: 1.75rem;
+    text-align: left;
+  }
+}

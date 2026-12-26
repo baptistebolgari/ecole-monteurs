@@ -39,6 +39,8 @@ export interface DotMatrixFeatureAccordionProps {
   /** Cycle on its own. Hovering a row always takes over and pauses the cycle. */
   autoPlay?: boolean
   className?: string
+  /** Show each visual on its own, without the colour card and its dots. */
+  bare?: boolean
 }
 
 /* ------------------------------------------------------------------------- */
@@ -492,17 +494,33 @@ function usePrefersReducedMotion() {
 /** Phones: each row carries its own colour card, so the visual opens with its title. */
 const NARROW = "(max-width: 767px)"
 
-function RowCard({ feature, index, active, reduced }: { feature: DotMatrixFeature; index: number; active: boolean; reduced: boolean }) {
+function RowCard({ feature, index, active, reduced, bare }: { feature: DotMatrixFeature; index: number; active: boolean; reduced: boolean; bare: boolean }) {
   const maskRef = useRef<HTMLDivElement>(null)
   const input = useRef<FieldInput>({ x: 0, y: 0, inside: false, ripples: [] })
   const [run, setRun] = useState(0) // remounts the dots, so they assemble again on every opening
   useEffect(() => {
     if (active) setRun((r) => r + 1)
   }, [active])
+  if (bare) {
+    return (
+      <div
+        aria-hidden={!active}
+        className="w-full transition-[opacity,filter,transform] duration-300 motion-reduce:transition-none"
+        style={{
+          opacity: active ? 1 : 0,
+          filter: active ? "blur(0px)" : "blur(8px)",
+          transform: active ? "none" : "translateY(6px) scale(0.985)",
+          transitionDelay: active ? "140ms" : "0ms",
+        }}
+      >
+        {feature.snippet}
+      </div>
+    )
+  }
   return (
     <div aria-hidden={!active} className="relative aspect-[4/3] w-full overflow-hidden rounded-[14px]" style={{ backgroundColor: feature.color }}>
       <DotField key={run} index={index} seedOffset={3} reduced={reduced} maskRef={maskRef} maskKey={run} inputRef={input} />
-      <div className="absolute inset-0 grid place-items-center px-[6%]">
+      <div className="absolute inset-0 grid place-items-center px-[4%]">
         <div
           ref={maskRef}
           className="flex w-full justify-center transition-[opacity,filter,transform] duration-300 motion-reduce:transition-none"
@@ -543,10 +561,12 @@ export default function DotMatrixFeatureAccordion({
   interval = 1850,
   autoPlay = true,
   className = "",
+  bare = false,
 }: DotMatrixFeatureAccordionProps) {
   const count = features.length
   const [active, setActive] = useState(0)
   const [shown, setShown] = useState(0) // snippet lags `active` by the exit time
+  const [closed, setClosed] = useState(false) // the open row can be folded by clicking its title again
   const [snippetIn, setSnippetIn] = useState(true)
   const [hovering, setHovering] = useState(false)
   const [touched, setTouched] = useState(false) // a click or tap ends the auto-cycle for good
@@ -565,6 +585,7 @@ export default function DotMatrixFeatureAccordion({
   const select = useCallback(
     (i: number) => {
       elapsed.current = 0
+      setClosed(false)
       setActive(((i % count) + count) % count)
     },
     [count],
@@ -748,7 +769,7 @@ export default function DotMatrixFeatureAccordion({
               data-dmfa="panel"
               aria-hidden
               className="pointer-events-none absolute top-0 right-0 left-0 z-0 rounded-[18px]"
-              style={{ background: "color-mix(in oklab, var(--foreground) 6%, transparent)", height: 0 }}
+              style={{ background: "color-mix(in oklab, var(--foreground) 6%, transparent)", height: 0, opacity: closed ? 0 : 1 }}
             >
               <div
                 ref={barRef}
@@ -758,8 +779,8 @@ export default function DotMatrixFeatureAccordion({
             </div>
 
             {features.map((f, i) => {
-              const isActive = i === active
-              const nextIsActive = i + 1 === active
+              const isActive = !closed && i === active
+              const nextIsActive = !closed && i + 1 === active
               const descId = "dmfa-desc-" + f.id
               return (
                 <div key={f.id} data-dmfa="row" ref={(el) => void (rowRefs.current[i] = el)} className="relative z-10">
@@ -767,20 +788,21 @@ export default function DotMatrixFeatureAccordion({
                     type="button"
                     aria-expanded={isActive}
                     aria-controls={descId}
-                    onPointerEnter={(e) => e.pointerType === "mouse" && select(i)}
                     onClick={() => {
                       setTouched(true)
+                      if (isActive) {
+                        setClosed(true)
+                        return
+                      }
                       select(i)
                       const row = rowRefs.current[i]
                       if (row && window.matchMedia(NARROW).matches) bringIntoView(row, reduced)
                     }}
-                    onFocus={() => select(i)}
                     className="block w-full cursor-pointer rounded-[18px] px-[18px] py-[19px] text-left outline-none focus-visible:ring-2 focus-visible:ring-[var(--dmfa-accent)]"
                   >
                     <span
                       className={
-                        "block text-[15px] leading-[22px] transition-colors duration-300 motion-reduce:transition-none " +
-                        (isActive ? "font-medium text-foreground" : "text-muted-foreground")
+                        "block text-[15px] leading-[22px] font-bold text-foreground"
                       }
                     >
                       {f.title}
@@ -811,7 +833,7 @@ export default function DotMatrixFeatureAccordion({
                   >
                     <div className="min-h-0 overflow-hidden">
                       <div className="px-3 pb-3">
-                        <RowCard feature={f} index={i} active={isActive} reduced={reduced} />
+                        <RowCard feature={f} index={i} active={isActive} reduced={reduced} bare={bare} />
                       </div>
                     </div>
                   </div>
@@ -834,9 +856,9 @@ export default function DotMatrixFeatureAccordion({
           role="button"
           tabIndex={0}
           aria-label={"Show next feature (now: " + (features[active]?.title ?? "") + ")"}
-          className="relative hidden aspect-square w-full cursor-pointer md:block overflow-hidden rounded-[18px] outline-none select-none focus-visible:ring-2 focus-visible:ring-[var(--dmfa-accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+          className={`relative hidden w-full cursor-pointer md:block ${bare ? "aspect-video" : "aspect-square overflow-hidden"} rounded-[18px] outline-none select-none focus-visible:ring-2 focus-visible:ring-[var(--dmfa-accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-background`}
           style={{
-            backgroundColor: color,
+            backgroundColor: bare ? undefined : color,
             touchAction: "pan-y",
             transition: reduced
               ? "none"
@@ -901,10 +923,10 @@ export default function DotMatrixFeatureAccordion({
             }
           }}
         >
-          <DotField index={active} seedOffset={3} reduced={reduced} maskRef={snippetRef} maskKey={shown} inputRef={fieldInput} />
+          {!bare && <DotField index={active} seedOffset={3} reduced={reduced} maskRef={snippetRef} maskKey={shown} inputRef={fieldInput} />}
           <div
             ref={parallaxRef}
-            className="pointer-events-none absolute inset-0 grid place-items-center px-[6%]"
+            className={`pointer-events-none absolute inset-0 grid place-items-center ${bare ? "" : "px-[4%]"}`}
             style={{ transition: reduced ? "none" : "transform 520ms cubic-bezier(.2,.8,.2,1)" }}
           >
             <div

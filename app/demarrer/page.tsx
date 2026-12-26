@@ -87,15 +87,11 @@ const faq = [
       </div>
     ),
   },
-  {
-    title: "Puis-je financer la méthode avec mon CPF ?",
-    content: <p>Non, le financement par CPF n’est pas possible.</p>,
-  },
 ];
 
 export default function DemarrerPage() {
   return (
-    <main className="flex min-h-dvh flex-col max-sm:[&_h2]:text-[26px] max-sm:[&_h2]:leading-tight">
+    <main className="titres-vente flex min-h-dvh flex-col">
       <div className="hidden md:block">
         <ThemeToggle />
       </div>
@@ -125,7 +121,14 @@ export default function DemarrerPage() {
         </div>
       </section>
 
-      <Section title="Des milliers d’entreprises et créateurs ont un problème. Tu peux être la solution.">
+      <Section
+        title={
+          <>
+            Des milliers d’entreprises et créateurs ont un problème. Tu peux
+            être <span className="hl">la solution.</span>
+          </>
+        }
+      >
         <p>La vidéo a pris le dessus sur tous les réseaux.</p>
         <p>
           Et de plus en plus de créateurs en vivent : publicités, sponsors,
@@ -178,18 +181,18 @@ export default function DemarrerPage() {
           Un bon monteur est complet avec 1 à 3 clients. Il sort du marché.
           Pendant ce temps, la demande continue d’augmenter.
         </p>
-        {/* Panneau inversé : marron foncé en dégradé, mélange Inter et Instrument Serif */}
-        <div className="mx-auto max-w-sm rounded-2xl border border-white/10 bg-[radial-gradient(120%_150%_at_0%_0%,#6b5445_0%,#362a22_52%,#1f1712_100%)] px-5 py-4 text-center shadow-[0_14px_30px_-18px_rgba(54,42,34,0.55)]">
+        {/* Panneau inversé : vert en dégradé, mélange Inter et Instrument Serif */}
+        <div className="mx-auto max-w-sm rounded-2xl border border-white/10 bg-[radial-gradient(120%_150%_at_0%_0%,#2f7a52_0%,#17533a_52%,#0a2b1e_100%)] px-5 py-4 text-center shadow-[0_14px_30px_-18px_rgba(23,83,58,0.55)]">
           <p className="text-[13px] leading-snug text-balance text-white/75">
             Pour toi, ça veut dire{" "}
-            <span className="accent-serif whitespace-nowrap text-[#e6dfda]!">
+            <span className="accent-serif whitespace-nowrap text-white!">
               une chose
             </span>{" "}
             : tu n’as pas besoin de centaines de clients.
           </p>
           <p className="mt-2 text-lg leading-tight font-semibold tracking-tight text-white">
             1 à 3 suffisent pour{" "}
-            <span className="accent-serif whitespace-nowrap text-[#e6dfda]!">
+            <span className="accent-serif whitespace-nowrap text-white!">
               en vivre.
             </span>
           </p>
@@ -201,7 +204,7 @@ export default function DemarrerPage() {
           <>
             La vague va devenir de plus en plus grosse,{" "}
             <br className="hidden sm:block" />
-            c’est le moment de la prendre
+            c’est <span className="hl">le moment</span> de la prendre
           </>
         }
       >
@@ -249,31 +252,51 @@ export default function DemarrerPage() {
         <BoutonOffres className="px-0! pt-1" />
       </Section>
 
-      <FounderSection title="Qui je suis ?">
+      <FounderSection
+        title={
+          <>
+            Qui <span className="hl">je suis</span> ?
+          </>
+        }
+        photo="/baptiste-studio.webp"
+      >
         <h3 className="text-xl font-semibold text-foreground">
-          Salut, moi c’est <span className="accent-serif">Baptiste</span>.
+          Moi, c’est <span className="accent-serif">Baptiste</span>.
         </h3>
         <p>
-          Je monte les vidéos de Marketing Mania depuis plus de 4 ans, l’une
-          des plus grosses chaînes business en France (près de 500 000
-          abonnés). J’ai monté plusieurs centaines de vidéos, qui cumulent
-          environ 50 millions de vues.
-        </p>
-        <p>
-          Et je n’ai pas arrêté pour enseigner :{" "}
+          Pendant 5 ans, j’ai géré{" "}
           <strong className="font-semibold text-foreground">
-            je monte toujours, au quotidien.
+            le montage des vidéos de Marketing Mania
+          </strong>
+          ,{" "}
+          <strong className="font-semibold text-foreground">
+            une chaîne YouTube de près de 500 000 abonnés
+          </strong>
+          . Au total, mon travail cumule près de{" "}
+          <strong className="font-semibold text-foreground">
+            50 millions de vues
+          </strong>
+          .
+        </p>
+        <p>
+          Avec le temps, des entreprises et des créateurs sont venus me
+          chercher.{" "}
+          <strong className="font-semibold text-foreground">
+            Je ne pouvais pas tous les prendre
+          </strong>
+          , alors j’ai cherché des monteurs à recommander.
+        </p>
+        <p>
+          Des monteurs, il y en a. Mais très peu savent{" "}
+          <strong className="font-semibold text-foreground">
+            accrocher dès les premières secondes et garder l’attention jusqu’au
+            bout.
           </strong>{" "}
-          Ce que je t’apprends vient de mon propre travail, pas d’un manuel.
+          Et à côté, des gens motivés ne savent pas par où commencer, ou
+          apprennent les mauvaises choses.
         </p>
         <p>
-          Depuis 3 ans, je forme des monteurs à l’École des Monteurs. J’ai
-          construit la méthode que tu vas suivre pour maîtriser le montage
-          YouTube rapidement et être opérationnel en 3 mois.
-        </p>
-        <p>
-          Tu n’as jamais ouvert un logiciel ? Aucun souci, je te prends par le
-          tout début.
+          J’ai créé l’École des Monteurs pour faire le pont entre les deux.
         </p>
       </FounderSection>
 
@@ -291,10 +314,17 @@ export default function DemarrerPage() {
 
       <TestimonialsMarquee titre={false} />
 
-      <Section title="Est-ce fait pour toi ?">
+      <Section
+        title={
+          <>
+            Est-ce fait <span className="hl">pour toi</span> ?
+          </>
+        }
+      >
         <div className="grid gap-4 md:grid-cols-2">
-          <div className="rounded-3xl border border-border bg-card p-5 sm:p-6">
-            <h3 className="font-semibold text-foreground">
+          {/* Fond vert en dégradé : le pendant du bloc rouge */}
+          <div className="rounded-3xl border border-white/10 bg-[radial-gradient(120%_150%_at_0%_0%,#2f7a52_0%,#17533a_52%,#0a2b1e_100%)] p-5 text-white shadow-[0_14px_30px_-18px_rgba(23,83,58,0.6)] sm:p-6">
+            <h3 className="font-semibold text-white">
               La méthode est faite pour toi si :
             </h3>
             <ul className="mt-3 space-y-3">
@@ -304,25 +334,27 @@ export default function DemarrerPage() {
                 "tu es prêt à avancer en autonomie, avec une méthode claire.",
               ].map((item) => (
                 <li key={item} className="flex gap-3">
-                  <Check className="mt-1 size-4 shrink-0 text-light" />
-                  <span>{item}</span>
+                  <Check className="mt-1 size-4 shrink-0 text-[#9ee6b8]" />
+                  <span className="text-white/85">{item}</span>
                 </li>
               ))}
             </ul>
           </div>
-          <div className="rounded-3xl border border-border bg-card p-5 sm:p-6">
-            <h3 className="font-semibold text-foreground">
+          {/* Fond rouge foncé en dégradé : ce qui doit faire réfléchir */}
+          <div className="rounded-3xl border border-white/10 bg-[radial-gradient(120%_150%_at_0%_0%,#8a2b2b_0%,#5a1616_52%,#2e0b0b_100%)] p-5 text-white shadow-[0_14px_30px_-18px_rgba(90,22,22,0.6)] sm:p-6">
+            <h3 className="font-semibold text-white">
               Elle n’est pas faite pour toi si :
             </h3>
             <ul className="mt-3 space-y-3">
-              <li className="flex gap-3">
-                <X className="mt-1 size-4 shrink-0 text-destructive" />
-                <span>
-                  tu cherches une méthode pour trouver des clients, ou un suivi
-                  chaque semaine. Dans ce cas, l’accompagnement complet te
-                  conviendra mieux.
-                </span>
-              </li>
+              {[
+                "tu cherches un hack, un raccourci pour gagner 10 000 € par mois rapidement,",
+                "tu n’aimes pas regarder du contenu.",
+              ].map((item) => (
+                <li key={item} className="flex gap-3">
+                  <X className="mt-1 size-4 shrink-0 text-[#ffb4a8]" />
+                  <span className="text-white/85">{item}</span>
+                </li>
+              ))}
             </ul>
           </div>
         </div>

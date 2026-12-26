@@ -3,10 +3,6 @@ import { Button } from "@/components/ui/button";
 import { PricingCard } from "@/components/ui/pricing-card-1";
 import { CHECKOUT } from "@/lib/checkout-links";
 
-// Lien de paiement de la version avec l’IA. Tant qu’il est vide, son bouton
-// reste désactivé : à renseigner dès que l’offre existe dans SchoolMaker.
-const LIEN_IA: string = "";
-
 /** Bouton des sections de la page : il descend vers les deux versions. */
 export function BoutonOffres({ className = "" }: { className?: string }) {
   return (
@@ -20,37 +16,42 @@ export function BoutonOffres({ className = "" }: { className?: string }) {
   );
 }
 
-// Vignettes Unsplash : une timeline de montage, et une image d’illustration IA.
-const image = (id: string) =>
-  `https://images.unsplash.com/${id}?w=240&h=240&fit=crop&q=75`;
+const METHODE = [
+  "Les 6 modules de montage",
+  "Les 2 bonus",
+  "Les consultations, à vie",
+  "Les mises à jour, à vie",
+];
+
+const IA = [
+  "Le module IA : outils, images cohérentes, B-rolls animés, musique",
+  "Le programme « L’IA pour les monteurs » : assistants IA, modèles, crédits",
+];
 
 const versions = [
   {
     title: "La méthode",
     price: "47 €",
     description: "Pour apprendre à monter des vidéos YouTube, depuis zéro.",
-    features: [
-      "Les 6 modules de montage",
-      "Les 2 bonus",
-      "Les consultations, à vie",
-      "Les mises à jour, à vie",
-    ],
+    features: METHODE,
+    excluded: IA,
     href: CHECKOUT.light as string,
-    imageSrc: image("photo-1574717024653-61fd2cf4d44d"),
-    className: "",
   },
   {
     title: "La méthode + l’IA",
     price: "97 €",
-    description: "La même méthode, avec tout ce qui concerne l’IA.",
-    features: [
-      "Toute la méthode à 47 €",
-      "Le module IA : outils, images cohérentes, B-rolls animés, musique",
-      "Le programme « L’IA pour les monteurs » : assistants IA, modèles, crédits",
-    ],
-    href: LIEN_IA,
-    imageSrc: image("photo-1677442136019-21780ecad995"),
-    className: "border-foreground",
+    description: (
+      <>
+        La même méthode,{" "}
+        <strong className="font-bold text-white">
+          avec tout ce qui concerne l’IA en plus
+        </strong>
+        .
+      </>
+    ),
+    features: [...METHODE, ...IA],
+    href: CHECKOUT.ia as string,
+    dark: true,
   },
 ];
 
@@ -68,7 +69,7 @@ export function Offres() {
           <PricingCard
             key={version.title}
             priceDescription="Paiement unique"
-            buttonText="Je lance ma carrière"
+            buttonText="Je rejoins l’École"
             {...version}
           />
         ))}
