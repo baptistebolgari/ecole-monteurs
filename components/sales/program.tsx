@@ -132,7 +132,7 @@ export function Program() {
         features={features}
         heading={
           <>
-            Ce que tu apprends dans <span className="hl">l’École</span>
+            À l’intérieur de <span className="hl">l’École</span>
             <span className="mt-2 block text-[15px] font-normal leading-snug tracking-normal text-muted-foreground">
               La méthode vidéo en 6 modules, avec les étapes à suivre sous
               chaque vidéo.
